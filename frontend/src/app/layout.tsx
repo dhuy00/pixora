@@ -1,14 +1,29 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Space_Grotesk, Space_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const anton = Anton({
+  weight: "400",
+  variable: "--font-display",
+  subsets: ["latin"],
+});;
+
+const spaceGrotesk = Space_Grotesk({
+  weight: ["300", "400", "500", "700"],
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceMono = Space_Mono({
+  weight: ["400", "700"],
+  variable: "--font-mono",
+  subsets: ["latin"],
+});
+
+const newsreader = Newsreader({
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   subsets: ["latin"],
 });
 
@@ -21,7 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${anton.variable} ${spaceGrotesk.variable} ${spaceMono.variable} ${newsreader.variable}
+      ${newsreader.variable} min-h-screen antialiased bg-background-primary text-white`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

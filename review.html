@@ -3,17 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Next.js Setup Audit & Readiness Review — Pixora</title>
+  <title>Pixora / Pixaura — Comprehensive Code Review & Architecture Audit</title>
   <style>
     :root {
-      --bg-primary: #0f1117;
-      --bg-secondary: #161b26;
-      --bg-tertiary: #1f2737;
-      --border-color: #2b3548;
-      --text-main: #f0f4fc;
+      --bg-primary: #0a0c10;
+      --bg-secondary: #12161f;
+      --bg-tertiary: #1a202c;
+      --border-color: #273142;
+      --text-main: #f1f5f9;
       --text-muted: #94a3b8;
-      --accent-blue: #38bdf8;
+      --accent-mint: #3cffd0;
+      --accent-cyan: #00f0ff;
+      --accent-magenta: #ff0055;
       --accent-purple: #a855f7;
+      --accent-ultraviolet: #5200ff;
+      --accent-blue: #38bdf8;
       --badge-critical-bg: rgba(239, 68, 68, 0.15);
       --badge-critical-border: #ef4444;
       --badge-critical-text: #fca5a5;
@@ -26,7 +30,7 @@
       --badge-success-bg: rgba(34, 197, 94, 0.15);
       --badge-success-border: #22c55e;
       --badge-success-text: #86efac;
-      --code-bg: #090d14;
+      --code-bg: #06090e;
     }
 
     * {
@@ -44,7 +48,7 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -63,17 +67,17 @@
     }
 
     h1 {
-      font-size: 2.2rem;
+      font-size: 2.3rem;
       font-weight: 800;
       letter-spacing: -0.025em;
-      background: linear-gradient(135deg, #38bdf8, #a855f7);
+      background: linear-gradient(135deg, var(--accent-mint), var(--accent-cyan), var(--accent-purple));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
       color: var(--text-muted);
-      font-size: 1rem;
+      font-size: 1.05rem;
       margin-top: 0.4rem;
     }
 
@@ -92,7 +96,7 @@
     /* Scorecard Grid */
     .scorecard-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
       margin-bottom: 2.5rem;
     }
@@ -103,7 +107,6 @@
       border-radius: 12px;
       padding: 1.25rem;
       position: relative;
-      overflow: hidden;
     }
 
     .scorecard-label {
@@ -133,13 +136,14 @@
     .badge {
       display: inline-flex;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 0.2rem 0.6rem;
       border-radius: 6px;
       border: 1px solid transparent;
+      white-space: nowrap;
     }
 
     .badge-critical {
@@ -175,16 +179,24 @@
       margin-bottom: 2rem;
     }
 
-    section.critical-border {
+    section.border-success {
+      border-left: 5px solid #22c55e;
+    }
+
+    section.border-critical {
       border-left: 5px solid #ef4444;
     }
 
-    section.warning-border {
+    section.border-warning {
       border-left: 5px solid #f59e0b;
     }
 
-    section.info-border {
-      border-left: 5px solid #38bdf8;
+    section.border-cyan {
+      border-left: 5px solid var(--accent-cyan);
+    }
+
+    section.border-purple {
+      border-left: 5px solid var(--accent-purple);
     }
 
     .section-header {
@@ -197,16 +209,70 @@
     }
 
     .section-title {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       display: flex;
       align-items: center;
       gap: 0.6rem;
     }
 
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 1.25rem 0 0.5rem 0;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
     p {
       margin-bottom: 1rem;
       color: #cbd5e1;
+    }
+
+    ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+      color: #cbd5e1;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* Finding Cards */
+    .finding-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .finding-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .finding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .finding-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-main);
+    }
+
+    .finding-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
     }
 
     /* Tables */
@@ -236,6 +302,7 @@
       padding: 0.75rem 1rem;
       border-bottom: 1px solid var(--border-color);
       color: #cbd5e1;
+      vertical-align: top;
     }
 
     tr:last-child td {
@@ -251,22 +318,22 @@
       background: var(--code-bg);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 1rem 1.25rem;
+      padding: 0.9rem 1.15rem;
       overflow-x: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #e2e8f0;
-      margin: 1rem 0;
+      margin: 0.75rem 0;
       line-height: 1.5;
     }
 
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       background: rgba(255, 255, 255, 0.08);
-      padding: 0.2rem 0.4rem;
+      padding: 0.18rem 0.4rem;
       border-radius: 4px;
       font-size: 0.85em;
-      color: var(--accent-blue);
+      color: var(--accent-mint);
     }
 
     pre code {
@@ -285,7 +352,7 @@
       display: flex;
       align-items: flex-start;
       gap: 0.75rem;
-      padding: 0.6rem 0;
+      padding: 0.75rem 0;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
 
@@ -295,10 +362,10 @@
 
     .checklist-item input[type="checkbox"] {
       margin-top: 0.25rem;
-      accent-color: var(--accent-purple);
+      accent-color: var(--accent-mint);
       cursor: pointer;
-      width: 1.1rem;
-      height: 1.1rem;
+      width: 1.15rem;
+      height: 1.15rem;
     }
 
     .checklist-text strong {
@@ -309,16 +376,6 @@
     .checklist-text span {
       font-size: 0.85rem;
       color: var(--text-muted);
-    }
-
-    .callout {
-      background: rgba(56, 189, 248, 0.08);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 8px;
-      padding: 1rem;
-      margin: 1rem 0;
-      font-size: 0.9rem;
-      color: #bae6fd;
     }
 
     footer {
@@ -336,11 +393,11 @@
     <header>
       <div class="title-row">
         <div>
-          <h1>Next.js Setup Audit & Readiness Review</h1>
-          <div class="subtitle">Comprehensive analysis of <code>pixora-frontend</code> configuration, routes, dependencies, and spec alignment.</div>
+          <h1>Pixora / Pixaura Code Review &amp; Audit</h1>
+          <div class="subtitle">Full codebase inspection comparing <code>frontend/</code> and the root prototype against <code>spec/TECHNICAL_SPEC.md</code> and <code>design.md</code>.</div>
         </div>
         <div class="timestamp-badge">
-          <span>🕒 Audited: 2026-11-04</span>
+          <span>🕒 Reviewed: 2026-11-07</span>
         </div>
       </div>
     </header>
@@ -348,330 +405,324 @@
     <!-- Overall Readiness Scorecard -->
     <div class="scorecard-grid">
       <div class="scorecard-card">
-        <div class="scorecard-label">Overall Readiness</div>
-        <div class="scorecard-value" style="color: #22c55e;">Foundation Ready</div>
-        <div class="scorecard-detail">Core setup, DB, envs & route validation complete</div>
+        <div class="scorecard-label">TypeScript &amp; ESLint</div>
+        <div class="scorecard-value" style="color: #22c55e;">0 Errors</div>
+        <div class="scorecard-detail">Clean <code>tsc --noEmit</code> &amp; ESLint 9 pass</div>
       </div>
       <div class="scorecard-card">
-        <div class="scorecard-label">Build & TypeScript</div>
-        <div class="scorecard-value" style="color: #22c55e;">Passing (Resolved)</div>
-        <div class="scorecard-detail">All 8 route files populated & validated</div>
+        <div class="scorecard-label">Database Schema</div>
+        <div class="scorecard-value" style="color: #f59e0b;">Needs Constraints</div>
+        <div class="scorecard-detail">13 tables defined; missing unique/check constraints</div>
       </div>
       <div class="scorecard-card">
-        <div class="scorecard-label">Database / ORM</div>
-        <div class="scorecard-value" style="color: #22c55e;">Configured (Drizzle)</div>
-        <div class="scorecard-detail">Drizzle ORM schema, client, config & scripts set up</div>
+        <div class="scorecard-label">Next.js App &amp; Engine</div>
+        <div class="scorecard-value" style="color: #f59e0b;">Scaffold Only</div>
+        <div class="scorecard-detail">Routes &amp; studio folders are currently stubs</div>
       </div>
       <div class="scorecard-card">
-        <div class="scorecard-label">Studio Stack</div>
-        <div class="scorecard-value" style="color: #38bdf8;">Pending Install</div>
-        <div class="scorecard-detail">Zustand, Dexie, DnD-kit, Image-q not yet added</div>
+        <div class="scorecard-label">Root Prototype</div>
+        <div class="scorecard-value" style="color: #38bdf8;">Functional Ref</div>
+        <div class="scorecard-detail">2,514-line vanilla prototype ready to port</div>
       </div>
     </div>
 
-    <!-- Section 1: Critical Blockers -->
-    <section class="info-border">
+    <!-- Section 1: Executive Summary & Completed Foundation -->
+    <section class="border-success">
       <div class="section-header">
         <div class="section-title">
-          <span>✅ 1. Route Files: 0-Byte Route Files (Resolved)</span>
+          <span>✅ 1. Executive Summary &amp; Verified Foundation</span>
         </div>
-        <span class="badge badge-success">Resolved</span>
+        <span class="badge badge-success">Foundation Passing</span>
       </div>
       <p>
-        Next.js App Router enforces strict TypeScript route typing. Every <code>page.tsx</code>, <code>layout.tsx</code>, <code>error.tsx</code>, and <code>not-found.tsx</code> file must export a valid React component. All <strong>8 previously empty files have now been populated with valid components</strong>, resolving the <code>File is not a module</code> and <code>Type '__InvalidParamMatchingKeys' does not satisfy the constraint 'never'</code> TypeScript errors:
+        The repository currently bridges two stages: a rich, working vanilla JS/HTML/CSS prototype at the repository root (<code>index.html</code>, <code>script.js</code>, <code>styles.css</code>) and a newly scaffolded <strong>Next.js 16.4 + React 19 + Tailwind CSS v4 + Drizzle ORM</strong> application inside <code>frontend/</code>.
       </p>
 
       <div class="table-container">
         <table>
           <thead>
             <tr>
-              <th>File Path</th>
+              <th>Area</th>
               <th>Status</th>
-              <th>Exported Component</th>
+              <th>Verification Summary</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><code>src/app/(auth)/login/page.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>LoginPage</code> (Default export)</td>
+              <td><strong>Type Checking &amp; Linting</strong></td>
+              <td><span class="badge badge-success">Passed</span></td>
+              <td><code>npx tsc --noEmit --incremental false</code> and <code>npm run lint</code> pass with 0 errors across all files in <code>frontend/src/</code>.</td>
             </tr>
             <tr>
-              <td><code>src/app/(auth)/register/page.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>RegisterPage</code> (Default export)</td>
+              <td><strong>Database ORM Setup</strong></td>
+              <td><span class="badge badge-success">Configured</span></td>
+              <td>Drizzle ORM connection pool in <code>frontend/src/lib/db/index.ts</code> and all 13 tables + relational mappings in <code>frontend/src/lib/db/schema.ts</code>.</td>
             </tr>
             <tr>
-              <td><code>src/app/(dashboard)/dashboard/page.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>DashboardPage</code> (Default export)</td>
-            </tr>
-            <tr>
-              <td><code>src/app/(dashboard)/setting/page.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>SettingPage</code> (Default export)</td>
-            </tr>
-            <tr>
-              <td><code>src/app/(dashboard)/layout.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>DashboardLayout</code> (Default export with children)</td>
-            </tr>
-            <tr>
-              <td><code>src/app/error.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>GlobalError</code> (<code>'use client'</code> with error & reset)</td>
-            </tr>
-            <tr>
-              <td><code>src/app/loading.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>Loading</code> (Default export spinner)</td>
-            </tr>
-            <tr>
-              <td><code>src/app/not-found.tsx</code></td>
-              <td><span class="badge badge-success">Fixed</span></td>
-              <td><code>NotFound</code> (Default export with Home link)</td>
+              <td><strong>Core Studio Packages</strong></td>
+              <td><span class="badge badge-success">Installed</span></td>
+              <td><code>zustand</code>, <code>immer</code>, <code>@dnd-kit/*</code>, <code>dexie</code>, <code>gifenc</code>, <code>upng-js</code>, <code>zod</code>, <code>react-hook-form</code>, and <code>lucide-react</code> installed.</td>
             </tr>
           </tbody>
         </table>
       </div>
+    </section>
 
-      <p><strong>Minimum Fix for <code>src/app/error.tsx</code>:</strong></p>
-      <pre><code>"use client";
+    <!-- Section 2: Database & Configuration Findings -->
+    <section class="border-critical">
+      <div class="section-header">
+        <div class="section-title">
+          <span>🗄️ 2. Database &amp; Configuration Findings (Bugs &amp; Spec Gaps)</span>
+        </div>
+        <span class="badge badge-critical">Action Required</span>
+      </div>
 
-import { useEffect } from "react";
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.1 Missing Unique Constraint on <code>cels (frame_id, layer_id)</code> &amp; <code>posts (project_id)</code></span>
+          <span class="badge badge-critical">High Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/lib/db/schema.ts</code> (Lines 113–161, 288)</div>
+        <p>
+          Per <code>spec/TECHNICAL_SPEC.md</code> §8.1, each cel represents the unique intersection of a frame and layer (<code>UNIQUE (frame_id, layer_id)</code>), which is required for batch delta upserts (<code>ON CONFLICT (frame_id, layer_id) DO UPDATE</code>) in <code>PUT /api/projects/:id/sync</code>. Currently, <code>idx_cels_frame_layer</code> is defined as a non-unique <code>index()</code> instead of <code>uniqueIndex()</code>.
+        </p>
+        <p>
+          Additionally, <code>projectsRelations</code> declares <code>post: one(posts)</code> and the SQL spec specifies <code>project_id UUID UNIQUE REFERENCES projects(id)</code>, but <code>posts.projectId</code> is missing <code>.unique()</code>.
+        </p>
+        <pre><code>// Fix in frontend/src/lib/db/schema.ts:
+import { uniqueIndex } from "drizzle-orm/pg-core";
 
-export default function GlobalError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  useEffect(() => {
-    console.error(error);
-  }, [error]);
+// In cels table:
+(table) => [
+  uniqueIndex("idx_cels_frame_layer").on(table.frameId, table.layerId),
+]
 
-  return (
-    &lt;div className="flex flex-col items-center justify-center min-h-[50vh] p-4 text-center"&gt;
-      &lt;h2 className="text-xl font-bold mb-2"&gt;Something went wrong!&lt;/h2&gt;
-      &lt;button
-        onClick={() =&gt; reset()}
-        className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-      &gt;
-        Try again
-      &lt;/button&gt;
-    &lt;/div&gt;
-  );
+// In posts table:
+projectId: uuid("project_id").unique().references(() => projects.id, { onDelete: "set null" }),</code></pre>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.2 Environment Validation Bypassed in DB Client &amp; Unsafe Production Defaults</span>
+          <span class="badge badge-warning">Medium Severity</span>
+        </div>
+        <div class="finding-meta">Files: <code>frontend/src/config/env.ts</code> (Lines 3–31) &amp; <code>frontend/src/lib/db/index.ts</code> (Lines 9–13)</div>
+        <ul>
+          <li><code>frontend/src/lib/db/index.ts</code> reads <code>process.env.DATABASE_URL</code> directly instead of importing <code>env.DATABASE_URL</code> from <code>@/config/env</code>, bypassing Zod validation.</li>
+          <li><code>envSchema</code> in <code>frontend/src/config/env.ts</code> provides hardcoded <code>.default(...)</code> values for <code>DATABASE_URL</code> and <code>BETTER_AUTH_SECRET</code> (<code>"dev-secret-key-must-be-at-least-32-characters-long!"</code>). In production, missing environment variables will silently fall back to a known public secret instead of failing fast.</li>
+          <li>OAuth variables (<code>GITHUB_CLIENT_ID</code>, <code>GOOGLE_CLIENT_ID</code>, <code>DISCORD_CLIENT_ID</code>, etc.) and <code>STORAGE_REGION</code> defined in <code>frontend/.env.example</code> are omitted from <code>envSchema</code>.</li>
+        </ul>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.3 Missing SQL <code>CHECK</code> Constraints &amp; Uninitialized Migrations</span>
+          <span class="badge badge-warning">Medium Severity</span>
+        </div>
+        <div class="finding-meta">Files: <code>frontend/src/lib/db/schema.ts</code> &amp; <code>frontend/drizzle.config.ts</code></div>
+        <p>
+          Domain invariants from <code>spec/TECHNICAL_SPEC.md</code> §8.1 are not yet enforced in Drizzle schema definitions:
+        </p>
+        <ul>
+          <li><code>follows</code>: <code>CHECK (follower_id &lt;&gt; following_id)</code> to prevent users from following themselves.</li>
+          <li><code>projects</code>: <code>width</code> and <code>height</code> between <code>8</code> and <code>512</code>; <code>fps</code> between <code>1</code> and <code>30</code>.</li>
+          <li><code>layers</code> &amp; <code>frames</code>: <code>order_index</code> bounds (<code>0..15</code> for layers, <code>0..63</code> for frames) and <code>opacity</code> (<code>0..100</code>).</li>
+          <li><code>frontend/src/lib/db/migrations</code> referenced in <code>drizzle.config.ts</code> has not been generated yet.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3: Frontend, Routing & Dependencies -->
+    <section class="border-purple">
+      <div class="section-header">
+        <div class="section-title">
+          <span>🧭 3. Frontend Architecture, Routing &amp; Dependency Gaps</span>
+        </div>
+        <span class="badge badge-warning">Architecture Review</span>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">3.1 App Router Structure Diverges from Technical Specification</span>
+          <span class="badge badge-critical">High Severity</span>
+        </div>
+        <div class="finding-meta">Directory: <code>frontend/src/app/</code></div>
+        <p>
+          All feature directories (<code>src/components</code>, <code>src/constant</code>, <code>src/features</code>, <code>src/hooks</code>, <code>src/types</code>) are currently empty, and existing routes are minimal placeholders:
+        </p>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Spec Route</th>
+                <th>Current State in <code>frontend/src/app/</code></th>
+                <th>Gap / Required Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/</code> (Explore &amp; StoryStream)</td>
+                <td><code>app/page.tsx</code> (Create Next App boilerplate)</td>
+                <td>Port the masthead hero, live canvas showcase, and StoryStream feed from <code>index.html</code>.</td>
+              </tr>
+              <tr>
+                <td><code>/studio</code> &amp; <code>/studio/[projectId]</code></td>
+                <td><span class="badge badge-critical">Missing</span></td>
+                <td>Create client-only studio workspace route with 4-layer canvas stack, tool dock, layer panel, and timeline drawer.</td>
+              </tr>
+              <tr>
+                <td><code>/workspace</code></td>
+                <td>Stubbed at <code>(dashboard)/dashboard/page.tsx</code></td>
+                <td>Align route path to <code>/workspace</code> (or redirect) and build tabs for Drafts, Published Works, Reference Images, and Bookmarks.</td>
+              </tr>
+              <tr>
+                <td><code>/settings</code></td>
+                <td>Stubbed at <code>(dashboard)/setting/page.tsx</code></td>
+                <td>Rename singular <code>/setting</code> folder to <code>/settings</code> to match standard conventions and spec.</td>
+              </tr>
+              <tr>
+                <td><code>/art/[postId]</code> &amp; <code>/u/[username]</code></td>
+                <td><span class="badge badge-critical">Missing</span></td>
+                <td>Implement SSR/ISR Artwork Detail and Creator Profile routes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">3.2 Missing Required Packages in <code>frontend/package.json</code></span>
+          <span class="badge badge-warning">Medium Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/package.json</code></div>
+        <ul>
+          <li><strong><code>image-q</code></strong>: Required by <code>spec/TECHNICAL_SPEC.md</code> §2 &amp; §6 for Web Worker color quantization (WuQuant/NeuQuant) and Bayer/Floyd-Steinberg dithering.</li>
+          <li><strong><code>better-auth</code></strong>: Environment variables (<code>BETTER_AUTH_SECRET</code>, <code>BETTER_AUTH_URL</code>) are configured, but the package itself is not installed.</li>
+          <li><strong>Radix UI Primitives</strong>: Specified in §2 for accessible dialogs, popovers, sliders, and tooltips, not yet added.</li>
+          <li><strong>Test Runners (<code>vitest</code>, <code>@playwright/test</code>)</strong>: <code>frontend/test/{unit,integration,e2e}</code> directories exist but are empty, and <code>package.json</code> has no <code>test</code> script.</li>
+        </ul>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">3.3 Conflicting Design System Specs &amp; Unported Styling Tokens</span>
+          <span class="badge badge-info">Design Alignment</span>
+        </div>
+        <div class="finding-meta">Files: <code>design.md</code>, <code>design-system/pixaura/MASTER.md</code>, <code>frontend/src/app/globals.css</code>, <code>frontend/src/app/layout.tsx</code></div>
+        <p>
+          There are three conflicting styling definitions across the repository:
+        </p>
+        <ol style="margin-left: 1.5rem; margin-bottom: 0.75rem; color: #cbd5e1;">
+          <li><strong><code>design.md</code> &amp; root <code>styles.css</code></strong>: The Verge-inspired high-contrast darkroom (<code>#131313</code> canvas black, <code>#3cffd0</code> jelly mint, <code>#5200ff</code> ultraviolet; <code>Anton</code>, <code>Space Grotesk</code>, <code>Space Mono</code>, <code>Newsreader</code>).</li>
+          <li><strong><code>design-system/pixaura/MASTER.md</code></strong>: Light-mode <code>#FAFAFA</code> background with <code>#EC4899</code> pink CTA and <code>Press Start 2P</code> / <code>VT323</code> fonts.</li>
+          <li><strong><code>frontend/src/app/layout.tsx</code> &amp; <code>globals.css</code></strong>: Default Next.js <code>Geist</code> fonts and generic light/dark variables.</li>
+        </ol>
+        <p>
+          <strong>Recommendation:</strong> Standardize on <code>design.md</code> (which matches <code>index.html</code> and <code>styles.css</code>), load <code>Anton</code>, <code>Space Grotesk</code>, <code>Space Mono</code>, and <code>Newsreader</code> via <code>next/font/google</code> in <code>layout.tsx</code>, and port the CSS tokens into <code>globals.css</code>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 4: Prototype Code Review & Migration Guidance -->
+    <section class="border-cyan">
+      <div class="section-header">
+        <div class="section-title">
+          <span>⚡ 4. Prototype Code Review (<code>script.js</code>) &amp; Engine Porting Guide</span>
+        </div>
+        <span class="badge badge-info">Performance &amp; Memory</span>
+      </div>
+      <p>
+        The root prototype (<code>script.js</code>, 2,514 lines) provides a complete reference implementation of the UI, procedural templates, drawing tools, timeline playback, and image converter. However, when porting this logic into <code>frontend/src/</code>, avoid copying its internal data structures verbatim:
+      </p>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">4.1 Replace Boxed Hex-String Arrays with <code>Uint32Array</code> Cel Buffers</span>
+          <span class="badge badge-warning">Performance Critical</span>
+        </div>
+        <div class="finding-meta">File: <code>script.js</code> (Lines 133–150) vs. <code>spec/TECHNICAL_SPEC.md</code> §4.3</div>
+        <p>
+          In <code>script.js</code>, <code>makeGrid()</code> allocates <code>new Array(size * size).fill(null)</code> storing CSS hex strings (e.g. <code>'#3cffd0'</code>) per pixel, and clones full grids onto <code>undoStack</code>. While fine for a <code>32×32</code> demo (1,024 pixels), a <code>512×512</code> project (262,144 pixels × 16 layers × 64 frames) using boxed JS string arrays will cause severe garbage-collection pauses and out-of-memory crashes.
+        </p>
+        <pre><code>// Prototype (script.js) — DO NOT use for 512x512 studio engine:
+const makeGrid = () => new Array(size * size).fill(null);
+
+// Target Architecture (TECHNICAL_SPEC.md §4.3):
+// Sparse allocation of 32-bit RGBA buffers (0xAABBGGRR on little-endian)
+export interface CelBuffer {
+  id: string;
+  frameId: string;
+  layerId: string;
+  data: Uint32Array; // new Uint32Array(width * height)
+  isDirty: boolean;
 }</code></pre>
+      </div>
     </section>
 
-    <!-- Section 2: Database & ORM -->
-    <section class="info-border">
+    <!-- Section 5: Repository Hygiene -->
+    <section class="border-warning">
       <div class="section-header">
         <div class="section-title">
-          <span>✅ 2. Database & ORM: Drizzle ORM Configured (Resolved)</span>
+          <span>🧹 5. Repository Hygiene &amp; Tooling</span>
         </div>
-        <span class="badge badge-success">Resolved</span>
+        <span class="badge badge-warning">Git &amp; Workspace</span>
       </div>
-      <p>
-        The empty <code>prisma/</code> directory was removed and <strong>Drizzle ORM + PostgreSQL</strong> has been fully integrated in alignment with <code>spec/TECHNICAL_SPEC.md</code>:
-      </p>
-      <ul style="margin-left: 1.5rem; margin-bottom: 1rem; color: #cbd5e1;">
-        <li>Installed <code>drizzle-orm</code>, <code>pg</code>, <code>drizzle-kit</code>, and <code>@types/pg</code>.</li>
-        <li>Created <code>drizzle.config.ts</code> targeting PostgreSQL and schema migrations.</li>
-        <li>Created <code>src/lib/db/schema.ts</code> containing all 13 core tables (Users, Projects, Layers, Frames, Cels, Posts, Tags, Comments, Likes, Bookmarks, Follows) and relational mappings.</li>
-        <li>Created <code>src/lib/db/index.ts</code> singleton client preserving connection pools across Next.js HMR.</li>
-        <li>Added NPM scripts: <code>db:generate</code>, <code>db:migrate</code>, <code>db:push</code>, <code>db:studio</code>.</li>
+      <ul>
+        <li><strong>Missing Root <code>.gitignore</code>:</strong> Only <code>frontend/.gitignore</code> exists. Adding a root <code>.gitignore</code> prevents accidental commits of editor files, OS artifacts, or root-level temp logs.</li>
+        <li><strong>CRLF / LF Line Ending Warnings:</strong> Git emits <code>warning: LF will be replaced by CRLF</code> on modified files (<code>frontend/package.json</code>, <code>review.html</code>). Add a root <code>.gitattributes</code> file with <code>* text=auto eol=lf</code> to normalize line endings across Windows and Unix environments.</li>
+        <li><strong>Incremental TypeScript Build Info Lock:</strong> Running <code>tsc --noEmit</code> in sandboxed environments can hit <code>EPERM</code> when writing <code>tsconfig.tsbuildinfo</code> if locked by another process; adding <code>"tsc": "tsc --noEmit"</code> to <code>package.json</code> scripts is recommended.</li>
       </ul>
     </section>
 
-    <!-- Section 3: Environment Variables -->
-    <section class="info-border">
-      <div class="section-header">
-        <div class="section-title">
-          <span>✅ 3. Environment Variables & Validation Configured (Resolved)</span>
-        </div>
-        <span class="badge badge-success">Resolved</span>
-      </div>
-      <p>
-        Environment configuration has been established with full Zod runtime validation:
-      </p>
-      <ul style="margin-left: 1.5rem; margin-bottom: 1rem; color: #cbd5e1;">
-        <li>Created <code>frontend/.env.example</code> documenting App URLs, Database, Auth, Storage, and Rate Limiting keys.</li>
-        <li>Created <code>frontend/.env.local</code> with default development values for immediate local execution.</li>
-        <li>Created <code>frontend/src/config/env.ts</code> with a strict Zod validation schema ensuring all required environment variables are present and typed at runtime.</li>
-      </ul>
-    </section>
-
-    <!-- Section 4: Utilities & UI System -->
-    <section class="info-border">
-      <div class="section-header">
-        <div class="section-title">
-          <span>✅ 4. UI Helper Functions & Components (Resolved)</span>
-        </div>
-        <span class="badge badge-success">Resolved</span>
-      </div>
-      <p>
-        The Tailwind class merge utility has been created at <code>frontend/src/lib/utils.ts</code>, exporting <code>cn(...inputs: ClassValue[])</code> backed by <code>clsx</code> and <code>tailwind-merge</code>. The redundant empty directory was pruned so <code>@/lib/utils</code> imports resolve cleanly.
-      </p>
-    </section>
-
-    <!-- Section 5: Dependencies vs Technical Spec -->
-    <section class="info-border">
-      <div class="section-header">
-        <div class="section-title">
-          <span>📦 5. Missing Studio & Canvas Dependencies</span>
-        </div>
-        <span class="badge badge-info">Spec Alignment</span>
-      </div>
-      <p>
-        According to <code>spec/TECHNICAL_SPEC.md</code>, Pixora is a hybrid web application with a creative canvas studio (<code>/studio</code>) and community platform. The following libraries specified in the architecture are not yet installed:
-      </p>
-
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Package</th>
-              <th>Category</th>
-              <th>Architectural Purpose in Spec</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>zustand</code> + <code>immer</code></td>
-              <td>State Management</td>
-              <td>Decouples high-frequency pointer drawing loops from React re-renders</td>
-            </tr>
-            <tr>
-              <td><code>@dnd-kit/core</code>, <code>@dnd-kit/sortable</code></td>
-              <td>Interactivity</td>
-              <td>Drag-and-drop animation frames (horizontal) and canvas layers (vertical)</td>
-            </tr>
-            <tr>
-              <td><code>dexie</code></td>
-              <td>Client Storage</td>
-              <td>IndexedDB wrapper for guest drafts, offline cels, and 10MB reference images</td>
-            </tr>
-            <tr>
-              <td><code>image-q</code></td>
-              <td>Pixel Quantization</td>
-              <td>Web Worker color quantization (Wu/NeuQuant) and Floyd-Steinberg dithering</td>
-            </tr>
-            <tr>
-              <td><code>gifenc</code> &amp; <code>upng-js</code></td>
-              <td>Export Engine</td>
-              <td>Animated GIF encoder with frame delays and sprite sheet PNG export</td>
-            </tr>
-            <tr>
-              <td><code>@radix-ui/react-*</code></td>
-              <td>UI Primitives</td>
-              <td>Accessible color popovers, tooltips, dialogs, sliders, and context menus</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Section 6: Testing Setup -->
-    <section class="info-border">
-      <div class="section-header">
-        <div class="section-title">
-          <span>🧪 6. Testing Infrastructure</span>
-        </div>
-        <span class="badge badge-warning">Unconfigured</span>
-      </div>
-      <p>
-        Empty directories exist at <code>frontend/test/unit</code>, <code>test/integration</code>, and <code>test/e2e</code>, but:
-      </p>
-      <ul style="margin-left: 1.5rem; color: #cbd5e1;">
-        <li>No test runner is installed (no Vitest, Jest, or Playwright).</li>
-        <li>No <code>test</code> script exists in <code>package.json</code>.</li>
-      </ul>
-      <p style="margin-top: 0.8rem;">
-        Recommended setup: Install Vitest for unit tests (fast, ESM/TS native):
-        <br><code>npm install -D vitest @vitejs/plugin-react jsdom @testing-library/react</code>
-      </p>
-    </section>
-
-    <!-- Section 7: Spec Routes -->
-    <section class="info-border">
-      <div class="section-header">
-        <div class="section-title">
-          <span>🗺️ 7. Missing Spec App Routes</span>
-        </div>
-        <span class="badge badge-info">To Be Implemented</span>
-      </div>
-      <p>
-        The primary product features described in <code>spec/PRD.md</code> and <code>spec/TECHNICAL_SPEC.md</code> are not yet stubbed out in the App Router:
-      </p>
-      <ul style="margin-left: 1.5rem; color: #cbd5e1;">
-        <li><code>/studio</code> — Guest / New Canvas Studio (Client-side engine)</li>
-        <li><code>/studio/[projectId]</code> — Cloud Project Studio</li>
-        <li><code>/art/[postId]</code> — Artwork detail &amp; social view page</li>
-        <li><code>/u/[username]</code> — Creator profile</li>
-        <li><code>/workspace</code> — User project dashboard</li>
-      </ul>
-      <p style="margin-top: 0.8rem;">
-        In addition, the root <code>src/app/page.tsx</code> and <code>src/app/layout.tsx</code> currently display default Next.js boilerplate ("Create Next App").
-      </p>
-    </section>
-
-    <!-- Section 8: Action Checklist -->
+    <!-- Section 6: Prioritized Action Plan -->
     <section>
       <div class="section-header">
         <div class="section-title">
-          <span>✅ Actionable Next Steps Checklist</span>
+          <span>🚀 6. Prioritized Remediation &amp; Implementation Plan</span>
         </div>
       </div>
-      <ul class="checklist">
-        <li class="checklist-item">
-          <input type="checkbox" id="c1" checked disabled>
-          <label class="checklist-text" for="c1">
-            <strong>Populate 0-byte route files (Resolved)</strong>
-            <span>Added default exported placeholder components into login, register, dashboard, setting, layout, error.tsx, loading.tsx, not-found.tsx.</span>
+      <div class="checklist">
+        <div class="checklist-item">
+          <input type="checkbox" id="step1">
+          <label class="checklist-text" for="step1">
+            <strong>Step 1: Harden Database Schema &amp; Environment Config</strong>
+            <span>Change <code>idx_cels_frame_layer</code> to <code>uniqueIndex</code>, add <code>.unique()</code> to <code>posts.projectId</code>, add SQL <code>check()</code> constraints in <code>schema.ts</code>, use <code>env.DATABASE_URL</code> in <code>db/index.ts</code>, and generate initial Drizzle migrations.</span>
           </label>
-        </li>
-        <li class="checklist-item">
-          <input type="checkbox" id="c2" checked disabled>
-          <label class="checklist-text" for="c2">
-            <strong>Create <code>src/lib/utils.ts</code> (Resolved)</strong>
-            <span>Verified <code>cn()</code> utility with <code>clsx</code> and <code>tailwind-merge</code>.</span>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="step2">
+          <label class="checklist-text" for="step2">
+            <strong>Step 2: Port The Verge Design System Tokens into Next.js</strong>
+            <span>Configure <code>Anton</code>, <code>Space Grotesk</code>, <code>Space Mono</code>, and <code>Newsreader</code> in <code>src/app/layout.tsx</code> and port the <code>#131313</code> / <code>#3cffd0</code> / <code>#5200ff</code> theme tokens from <code>styles.css</code> into <code>src/app/globals.css</code>.</span>
           </label>
-        </li>
-        <li class="checklist-item">
-          <input type="checkbox" id="c3" checked disabled>
-          <label class="checklist-text" for="c3">
-            <strong>Create <code>.env.example</code> and <code>.env.local</code> (Resolved)</strong>
-            <span>Defined environment variable keys and added Zod schema validation in <code>src/config/env.ts</code>.</span>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="step3">
+          <label class="checklist-text" for="step3">
+            <strong>Step 3: Build Studio Engine &amp; Local Persistence (<code>src/engine/</code> &amp; <code>src/store/</code>)</strong>
+            <span>Implement <code>useStudioStore</code> &amp; <code>useTimelineStore</code> (Zustand + Immer), <code>Uint32Array</code> cel buffers, Bresenham drawing tools, 50+ step delta Undo/Redo history, and <code>Dexie.js</code> IndexedDB guest storage.</span>
           </label>
-        </li>
-        <li class="checklist-item">
-          <input type="checkbox" id="c4" checked disabled>
-          <label class="checklist-text" for="c4">
-            <strong>Resolve ORM Stack (Resolved)</strong>
-            <span>Configured Drizzle ORM + PostgreSQL, implemented schema, client, and CLI scripts.</span>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="step4">
+          <label class="checklist-text" for="step4">
+            <strong>Step 4: Build <code>/studio</code> Route &amp; Web Worker Image Converter</strong>
+            <span>Install <code>image-q</code>, build the 4-plane HTML5 Canvas viewport stack, tool dock, layer manager, timeline soundboard, GIF/PNG exporters, and non-destructive converter modal.</span>
           </label>
-        </li>
-        <li class="checklist-item">
-          <input type="checkbox" id="c5">
-          <label class="checklist-text" for="c5">
-            <strong>Install Studio Canvas Libraries</strong>
-            <span>Add <code>zustand</code>, <code>dexie</code>, <code>@dnd-kit</code>, and canvas export tools when building <code>/studio</code>.</span>
+        </div>
+        <div class="checklist-item">
+          <input type="checkbox" id="step5">
+          <label class="checklist-text" for="step5">
+            <strong>Step 5: Implement Auth, Cloud Sync APIs &amp; Community Routes</strong>
+            <span>Install <code>better-auth</code>, create <code>/api/projects</code> &amp; <code>/api/posts</code> route handlers, and build <code>/</code> (StoryStream feed), <code>/workspace</code>, <code>/art/[postId]</code>, and <code>/u/[username]</code>.</span>
           </label>
-        </li>
-        <li class="checklist-item">
-          <input type="checkbox" id="c6">
-          <label class="checklist-text" for="c6">
-            <strong>Add Root <code>.gitignore</code></strong>
-            <span>Add a <code>.gitignore</code> at the root level (<code>D:\project\pixora\.gitignore</code>) to ensure clean repository management.</span>
-          </label>
-        </li>
-      </ul>
+        </div>
+      </div>
     </section>
 
     <footer>
-      Pixora Next.js Setup Audit &bull; Generated for developer review &bull; Ready for next phase of implementation.
+      Pixora / Pixaura Code Review &bull; Generated 2026-11-07 &bull; Reference: <code>spec/TECHNICAL_SPEC.md</code> &amp; <code>design.md</code>
     </footer>
   </div>
 </body>

@@ -80,139 +80,38 @@
     <div class="page-shell">
       <main id="mainContent">
         <!-- =================================================================
-             PAGE 1: HOME (Hero Section + Community Demo Preview)
+             PAGE 1: HOME (Full-Bleed Widescreen Pixel Stage + Compact Overlay + Community Demo)
              ================================================================= -->
         <div class="page-view active" id="pageHome" data-page-view="home">
-          <!-- 1A. HERO MASTHEAD & LIVE STORYSTREAM RAIL -->
+          <!-- 1A. FULL-BLEED PIXEL PANORAMA STAGE WITH OVERLAY -->
           <section class="masthead-section" aria-labelledby="heroHeading">
-            <div class="masthead-wordmark-bar compact-masthead">
-              <div class="hero-wordmark-row">
-                <div class="hero-brand-block">
-                  <span class="hero-wordmark" aria-hidden="true">PIXAURA</span>
-                  <span class="pill-tag mint-tag">STUDIO 2.4</span>
-                </div>
-                <div class="hero-wordmark-meta">
-                  <span class="mono-timestamp">32×32 INTEGER GRID · 16 LAYERS · CRT FX</span>
-                </div>
-              </div>
-            </div>
+            <div class="hero-stage-banner" id="heroShowcaseViewport">
+              <!-- Full-Bleed Widescreen Animated Cyber Rex Pixel Art Background (144×64 crisp integer grid) -->
+              <canvas
+                id="heroShowcaseCanvas"
+                width="144"
+                height="64"
+                aria-label="Animated Cyber Rex widescreen pixel art stage"
+              ></canvas>
+              <div class="showcase-scanlines" id="heroShowcaseScanlines" aria-hidden="true"></div>
+              <div class="showcase-grid-overlay hidden" id="heroShowcaseGridOverlay" aria-hidden="true"></div>
 
-            <div class="intro-strip">
-              <!-- Left Feature Card: Minimal Copy + Prominent Spaceship / Dino Showcase -->
-              <div class="intro-feature-card">
-                <div class="hero-card-content">
-                  <div class="hero-card-copy">
-                    <h1 id="heroHeading" class="hero-main-title">DRAW CRISP PIXELS. ANIMATE IN REALTIME.</h1>
-                    <p class="serif-deck">
-                      A high-contrast darkroom built for sprite animators and indie creators.
-                    </p>
-                    <div class="cta-row">
-                      <button class="px-btn primary" id="startDrawingBtn" type="button">LAUNCH STUDIO →</button>
-                      <button class="px-btn tertiary-mint" id="tryTemplateBtn" type="button">LOAD SAMPLE</button>
-                    </div>
+              <!-- Bottom Overlay Row: Compact Left Headline + 2 CTA Buttons -->
+              <div class="hero-overlay-bottom">
+                <div class="hero-overlay-card">
+                  <h1 id="heroHeading" class="hero-main-title">
+                    DRAW <span class="hazard-mint-text">CRISP PIXELS.</span><br />
+                    ANIMATE IN <span class="hazard-uv-pill">REALTIME.</span>
+                  </h1>
+
+                  <div class="cta-row hero-cta-row">
+                    <button class="px-btn primary" id="startDrawingBtn" type="button">
+                      <span>LAUNCH STUDIO →</span>
+                    </button>
+                    <button class="px-btn ultraviolet-outline" id="heroOpenConverterBtn" type="button">
+                      <span>IMAGE TO PIXEL</span>
+                    </button>
                   </div>
-
-                  <!-- Right: Flagship Pixel Art Showcase Stage -->
-                  <div class="hero-showcase-frame" aria-label="Featured Pixel Art Showcase">
-                    <div class="showcase-topbar">
-                      <span class="showcase-status"><span class="showcase-dot"></span> <span id="heroShowcaseTitle">VOID CRUISER</span></span>
-                      <span class="showcase-fps" id="heroShowcaseFps">6F LOOP · 8 FPS</span>
-                    </div>
-                    <div class="showcase-canvas-wrap">
-                      <canvas id="heroShowcaseCanvas" width="32" height="32" aria-label="Flagship animated pixel art"></canvas>
-                      <div class="showcase-scanlines" aria-hidden="true"></div>
-                    </div>
-                    <div class="showcase-switcher" role="tablist" aria-label="Showcase characters">
-                      <button class="showcase-pill active" data-showcase-art="spaceship" role="tab" aria-selected="true" type="button">🚀 CRUISER</button>
-                      <button class="showcase-pill" data-showcase-art="dino" role="tab" aria-selected="false" type="button">🦖 CYBER REX</button>
-                      <button class="showcase-pill" data-showcase-art="duck" role="tab" aria-selected="false" type="button">🦆 DUCK</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Right Column: StoryStream Live Sprite Commits -->
-              <div class="storystream-mini-rail" aria-label="Featured StoryStream sprites">
-                <div class="rail-header">
-                  <span class="eyebrow-allcaps">STORYSTREAM // COMMITS</span>
-                  <span class="mono-timestamp">LIVE FEED</span>
-                </div>
-
-                <div class="intro-featured-cards">
-                  <article class="mini-feature-card tile-mint" data-open-art="post-1" data-showcase-art="spaceship" role="button" tabindex="0">
-                    <div class="rail-timestamp-col">
-                      <span class="mono-timestamp">16:20</span>
-                      <span class="pill-tag dark-tag">6F LOOP</span>
-                    </div>
-                    <div class="mini-stage">
-                      <canvas id="heroCanvasMain" width="32" height="32" aria-label="Void Cruiser sprite"></canvas>
-                    </div>
-                    <div class="mini-card-info">
-                      <span class="eyebrow-allcaps">VEHICLES</span>
-                      <strong>Void Cruiser</strong>
-                      <span class="byline-micro">BY @STARPILOT</span>
-                    </div>
-                  </article>
-
-                  <article class="mini-feature-card tile-ultraviolet" data-open-art="post-2" data-showcase-art="dino" role="button" tabindex="0">
-                    <div class="rail-timestamp-col">
-                      <span class="mono-timestamp">15:42</span>
-                      <span class="pill-tag dark-tag">6F LOOP</span>
-                    </div>
-                    <div class="mini-stage">
-                      <canvas id="heroCanvasWide" width="32" height="32" aria-label="Cyber Rex sprite"></canvas>
-                    </div>
-                    <div class="mini-card-info">
-                      <span class="eyebrow-allcaps">CREATURES</span>
-                      <strong>Cyber Rex</strong>
-                      <span class="byline-micro">BY @MECHADINO</span>
-                    </div>
-                  </article>
-
-                  <article class="mini-feature-card tile-yellow" data-open-art="post-3" data-showcase-art="duck" role="button" tabindex="0">
-                    <div class="rail-timestamp-col">
-                      <span class="mono-timestamp">14:18</span>
-                      <span class="pill-tag dark-tag">6F LOOP</span>
-                    </div>
-                    <div class="mini-stage">
-                      <canvas id="heroCanvasSmall" width="32" height="32" aria-label="Disco Duck sprite"></canvas>
-                    </div>
-                    <div class="mini-card-info">
-                      <span class="eyebrow-allcaps">CHARACTERS</span>
-                      <strong>Disco Duck</strong>
-                      <span class="byline-micro">BY @DISCODUCK</span>
-                    </div>
-                  </article>
-
-                  <article class="mini-feature-card tile-ultraviolet" data-open-art="post-4" data-showcase-art="goblin" role="button" tabindex="0">
-                    <div class="rail-timestamp-col">
-                      <span class="mono-timestamp">13:05</span>
-                      <span class="pill-tag dark-tag">4F LOOP</span>
-                    </div>
-                    <div class="mini-stage">
-                      <canvas id="heroCanvasFour" width="32" height="32" aria-label="Night Mage sprite"></canvas>
-                    </div>
-                    <div class="mini-card-info">
-                      <span class="eyebrow-allcaps">CHARACTERS</span>
-                      <strong>Night Mage</strong>
-                      <span class="byline-micro">BY @HEXMAGE</span>
-                    </div>
-                  </article>
-
-                  <article class="mini-feature-card tile-mint" data-open-art="post-5" data-showcase-art="slime" role="button" tabindex="0">
-                    <div class="rail-timestamp-col">
-                      <span class="mono-timestamp">11:50</span>
-                      <span class="pill-tag dark-tag">6F LOOP</span>
-                    </div>
-                    <div class="mini-stage">
-                      <canvas id="heroCanvasFive" width="32" height="32" aria-label="King Slime sprite"></canvas>
-                    </div>
-                    <div class="mini-card-info">
-                      <span class="eyebrow-allcaps">GAME ASSETS</span>
-                      <strong>King Slime</strong>
-                      <span class="byline-micro">BY @SLIMECRAFT</span>
-                    </div>
-                  </article>
                 </div>
               </div>
             </div>
@@ -267,7 +166,9 @@
                   <label class="studio-select-label" for="templateSelect">
                     <span class="mono-timestamp">PRESET</span>
                     <select id="templateSelect" aria-label="Load sample project">
-                      <option value="duck">Disco Duck (6F)</option>
+                      <option value="spaceship">Void Cruiser (6F)</option>
+                      <option value="dino">Cyber Rex (6F)</option>
+                      <option value="duck" selected>Disco Duck (6F)</option>
                       <option value="sunset">Sunset River (4F)</option>
                       <option value="slime">King Slime (6F)</option>
                       <option value="goblin">Night Mage (4F)</option>

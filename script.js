@@ -241,74 +241,69 @@ function generateTemplateProject(type, size = 32) {
         setPx(fg, Math.max(0, 5 - flameLen), y0 + 4, '#ff2a85');
       }
     } else if (type === 'dino') {
-      // Cyberpunk Ground & Grid Horizon
-      fillRect(bg, 0, 0, size, 22, '#0f172a');
-      fillRect(bg, 0, 22, size, 10, '#111827');
-      for (let x = (f * 2) % 6; x < size; x += 6) {
-        setPx(bg, x, 25, '#3b82f6');
-        setPx(bg, x, 28, '#1d4ed8');
+      // Cyberpunk Ground & Grid Horizon (scrolls left as Mecha-Godzilla advances right)
+      fillRect(bg, 0, 0, size, 23, '#0b1021');
+      fillRect(bg, 0, 23, size, 9, '#111827');
+      const groundShift = (6 - (f * 2) % 6) % 6;
+      for (let x = groundShift; x < size; x += 6) {
+        setPx(bg, x, 26, '#3b82f6');
+        setPx(bg, (x + 3) % size, 29, '#5200ff');
       }
-      fillRect(bg, 0, 22, size, 1, '#ff2a85');
+      fillRect(bg, 0, 23, size, 1, '#ff2a85');
 
-      const runCycle = f % 6;
-      const bob = [0, -1, 0, 1, 0, -1][runCycle];
-      const jawOpen = runCycle === 2 || runCycle === 3;
+      const cycle = f % 6;
+      const bob = [0, -1, 0, 0, -1, 0][cycle];
+      const fireBeam = cycle === 2 || cycle === 3 || cycle === 4;
 
-      // Dino Tail
-      const tailY = [16, 15, 14, 15, 16, 17][runCycle];
-      fillRect(mid, 3, tailY, 4, 3, '#064e3b');
-      fillRect(mid, 6, tailY - 1, 5, 4, '#047857');
-      setPx(mid, 2, tailY + 1, '#10b981');
+      // Upright Mechagodzilla Tail (sweeping left)
+      fillRect(mid, 2, 20, 5, 3, '#334155');
+      fillRect(mid, 6, 18, 5, 4, '#475569');
 
-      // Dino Torso
-      fillRect(mid, 10, 13 + bob, 9, 8, '#047857');
-      fillRect(mid, 12, 14 + bob, 7, 6, '#10b981');
+      // Jagged Atomic Dorsal Fins down spine
+      const finColor = fireBeam ? '#3cffd0' : '#00d2ff';
+      fillRect(fg, 7, 13 + bob, 2, 3, finColor);
+      fillRect(fg, 8, 9 + bob, 2, 3, finColor);
+      fillRect(fg, 9, 5 + bob, 2, 3, finColor);
 
-      // Cyber Dorsal Spikes (Neon Mint)
-      setPx(fg, 9, 12 + bob, '#3cffd0');
-      setPx(fg, 12, 11 + bob, '#3cffd0');
-      setPx(fg, 15, 11 + bob, '#3cffd0');
-      setPx(fg, 18, 12 + bob, '#3cffd0');
+      // Upright Titanium Kaiju Torso & Chest Maser Core
+      fillRect(mid, 10, 10 + bob, 8, 10, '#475569');
+      fillRect(mid, 11, 11 + bob, 6, 8, '#94a3b8');
+      fillRect(fg, 15, 13 + bob, 2, 3, fireBeam ? '#ffe600' : '#3cffd0');
 
-      // Head & Snout
-      fillRect(mid, 18, 8 + bob, 8, 6, '#047857');
-      fillRect(mid, 20, 9 + bob, 7, 4, '#10b981');
-      fillRect(mid, 26, 10 + bob, 3, 3, '#10b981');
+      // Mechagodzilla Head, Crest & Glowing Yellow/Red Cyber Visor
+      fillRect(mid, 11, 4 + bob, 8, 6, '#64748b');
+      fillRect(mid, 12, 5 + bob, 7, 4, '#cbd5e1');
+      fillRect(mid, 18, 6 + bob, 4, 3, '#94a3b8');
+      setPx(mid, 13, 3 + bob, '#cbd5e1'); // Helmet crest
+      fillRect(fg, 15, 6 + bob, 3, 2, '#ff2a85');
+      setPx(fg, 16, 6 + bob, '#ffe600');
 
-      // Jaw & Teeth
-      if (jawOpen) {
-        fillRect(mid, 21, 14 + bob, 6, 2, '#064e3b');
-        setPx(fg, 23, 13 + bob, '#ffffff');
-        setPx(fg, 25, 13 + bob, '#ffffff');
-        setPx(fg, 24, 14 + bob, '#ffffff');
-        setPx(fg, 29, 12 + bob, '#ffe600');
-        setPx(fg, 30, 12 + bob, '#ff2a85');
+      // Articulated Jaw & Proton Scream Atomic Beam
+      if (fireBeam) {
+        fillRect(mid, 16, 10 + bob, 5, 2, '#475569');
+        setPx(fg, 18, 9 + bob, '#ffffff');
+        fillRect(fg, 21, 8 + bob, 11, 3, '#3cffd0');
+        fillRect(fg, 21, 9 + bob, 11, 1, '#ffffff');
       } else {
-        fillRect(mid, 21, 13 + bob, 6, 2, '#064e3b');
-        setPx(fg, 23, 13 + bob, '#ffffff');
-        setPx(fg, 25, 13 + bob, '#ffffff');
+        fillRect(mid, 16, 9 + bob, 5, 2, '#475569');
       }
 
-      // Cybernetic Glowing Eye (Red/Pink Laser Visor)
-      fillRect(fg, 21, 9 + bob, 3, 2, '#ff0055');
-      setPx(fg, 22, 9 + bob, '#ffffff');
+      // Wrist-Cannon Arms
+      fillRect(mid, 16, 12 + bob, 5, 2, '#64748b');
+      setPx(fg, 21, 12 + bob, '#ffffff');
 
-      // Arms
-      fillRect(mid, 19, 16 + bob, 3, 2, '#064e3b');
-      setPx(mid, 22, 17 + bob, '#10b981');
+      // Forward-Walking Kaiju Legs (Clockwise foot path: planted moves left, lifted swings right)
+      const nearLegDx = [2, 0, -2, -1, 1, 3][cycle];
+      const nearLegDy = [0, 0, 0, -2, -3, -1][cycle];
+      const farLegDx = [-2, -1, 1, 3, 2, 0][cycle];
+      const farLegDy = [0, -2, -3, -1, 0, 0][cycle];
 
-      // Stomping Legs
-      if (runCycle < 3) {
-        fillRect(mid, 15, 21, 3, 4, '#064e3b');
-        fillRect(mid, 16, 24, 4, 2, '#047857');
-        fillRect(mid, 11, 20, 3, 3, '#064e3b');
-        fillRect(mid, 9, 22, 3, 2, '#047857');
-      } else {
-        fillRect(mid, 16, 20, 3, 3, '#064e3b');
-        fillRect(mid, 18, 22, 3, 2, '#047857');
-        fillRect(mid, 12, 21, 3, 4, '#064e3b');
-        fillRect(mid, 11, 24, 4, 2, '#047857');
-      }
+      // Far leg (darker steel)
+      fillRect(mid, 12 + farLegDx, 20 + farLegDy, 4, 4, '#334155');
+      fillRect(mid, 12 + farLegDx, 24 + farLegDy, 5, 2, '#475569');
+      // Near leg (bright titanium)
+      fillRect(mid, 11 + nearLegDx, 20 + nearLegDy, 4, 4, '#64748b');
+      fillRect(mid, 11 + nearLegDx, 24 + nearLegDy, 6, 2, '#94a3b8');
     } else if (type === 'duck') {
       fillRect(bg, 0, 0, size, size, '#181b22');
       fillRect(bg, 15, 0, 2, 3, '#64748b');
@@ -750,6 +745,10 @@ function loadStudioTemplate(templateName, customSize = null) {
   const titleInput = document.getElementById('studioProjectTitle');
   if (titleInput && titleMap[templateName]) {
     titleInput.value = titleMap[templateName];
+  }
+  const tplSelect = document.getElementById('templateSelect');
+  if (tplSelect && titleMap[templateName]) {
+    tplSelect.value = templateName;
   }
 
   syncStudioUI();
@@ -1700,48 +1699,74 @@ function renderWorkspace() {
 // HERO FLAGSHIP PIXEL ART SHOWCASE
 // =============================================================================
 const heroShowcaseState = {
-  activeArt: 'spaceship',
+  activeArt: 'dino',
   project: null,
   frameIndex: 0
 };
 
-function initHeroShowcase() {
-  loadHeroShowcaseArt('spaceship');
+const HERO_ART_META = {
+  dino: { name: 'CYBER REX // NEON HORIZON', creator: '@MECHADINO', fps: '6F LOOP · 8 FPS' }
+};
 
-  document.querySelectorAll('[data-showcase-art]').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
+function initHeroShowcase() {
+  loadHeroShowcaseArt('dino');
+
+  // CRT Scanlines & Pixel Grid Bezel Toggles
+  const scanBtn = document.getElementById('heroToggleScanlinesBtn');
+  const scanOverlay = document.getElementById('heroShowcaseScanlines');
+  if (scanBtn && scanOverlay) {
+    scanBtn.addEventListener('click', () => {
       playSfx('blip');
-      loadHeroShowcaseArt(btn.dataset.showcaseArt);
+      const isHidden = scanOverlay.classList.toggle('hidden');
+      scanBtn.classList.toggle('active', !isHidden);
+      scanBtn.setAttribute('aria-pressed', !isHidden ? 'true' : 'false');
     });
-  });
+  }
+
+  const gridBtn = document.getElementById('heroToggleGridBtn');
+  const gridOverlay = document.getElementById('heroShowcaseGridOverlay');
+  if (gridBtn && gridOverlay) {
+    gridBtn.addEventListener('click', () => {
+      playSfx('blip');
+      const isHidden = gridOverlay.classList.toggle('hidden');
+      gridBtn.classList.toggle('active', !isHidden);
+      gridBtn.setAttribute('aria-pressed', !isHidden ? 'true' : 'false');
+    });
+  }
+
+  const heroCanvas = document.getElementById('heroShowcaseCanvas');
+  if (heroCanvas) {
+    heroCanvas.addEventListener('click', () => {
+      playSfx('coin');
+      loadStudioTemplate('dino');
+      document.getElementById('studioProjectTitle').value = 'Cyber Rex';
+      switchPage('studio');
+      showToast('Opened Cyber Rex in Studio');
+    });
+  }
 }
 
-function loadHeroShowcaseArt(artName) {
-  heroShowcaseState.activeArt = artName;
-  heroShowcaseState.project = generateTemplateProject(artName, 32);
+function loadHeroShowcaseArt(artName = 'dino') {
+  heroShowcaseState.activeArt = 'dino';
+  heroShowcaseState.project = generateTemplateProject('dino', 32);
   heroShowcaseState.frameIndex = 0;
 
-  const infoMap = {
-    spaceship: { name: 'VOID CRUISER', fps: '6F LOOP · 8 FPS' },
-    dino: { name: 'CYBER REX', fps: '6F LOOP · 8 FPS' },
-    duck: { name: 'DISCO DUCK', fps: '6F LOOP · 8 FPS' },
-    goblin: { name: 'NIGHT MAGE', fps: '4F LOOP · 8 FPS' },
-    slime: { name: 'KING SLIME', fps: '6F LOOP · 8 FPS' },
-    cat: { name: 'CYBER CAT', fps: '4F LOOP · 8 FPS' }
-  };
-
-  const info = infoMap[artName] || { name: artName.toUpperCase(), fps: 'ANIMATED LOOP' };
   const titleEl = document.getElementById('heroShowcaseTitle');
-  const fpsEl = document.getElementById('heroShowcaseFps');
-  if (titleEl) titleEl.textContent = info.name;
-  if (fpsEl) fpsEl.textContent = info.fps;
+  if (titleEl) titleEl.textContent = 'CYBER REX // NEON HORIZON';
 
-  document.querySelectorAll('[data-showcase-art]').forEach((btn) => {
-    const isActive = btn.dataset.showcaseArt === artName;
-    btn.classList.toggle('active', isActive);
-    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-  });
+  // Rebuild dynamic frame strip dots
+  const frameStrip = document.getElementById('heroFrameStrip');
+  if (frameStrip && heroShowcaseState.project) {
+    frameStrip.innerHTML = heroShowcaseState.project.frames
+      .map((_, idx) => `<span class="hud-frame-dot ${idx === 0 ? 'active' : ''}" data-hero-frame="${idx}">F${idx + 1}</span>`)
+      .join('');
+    frameStrip.querySelectorAll('[data-hero-frame]').forEach((dot) => {
+      dot.addEventListener('click', () => {
+        heroShowcaseState.frameIndex = Number(dot.dataset.heroFrame);
+        renderHeroShowcaseCanvas();
+      });
+    });
+  }
 
   renderHeroShowcaseCanvas();
 }
@@ -1749,8 +1774,403 @@ function loadHeroShowcaseArt(artName) {
 function renderHeroShowcaseCanvas() {
   const canvas = document.getElementById('heroShowcaseCanvas');
   if (!canvas || !heroShowcaseState.project) return;
-  const pixels = compositeFrame(heroShowcaseState.project, heroShowcaseState.frameIndex);
-  renderPixelArrayToCanvas(canvas, pixels, heroShowcaseState.project.size);
+
+  const w = canvas.width; // 144
+  const h = canvas.height; // 64
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+
+  const f = heroShowcaseState.frameIndex;
+  const setPx = (x, y, color) => {
+    if (x >= 0 && x < w && y >= 0 && y < h) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, 1, 1);
+    }
+  };
+  const fillRect = (x, y, rw, rh, color) => {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, rw, rh);
+  };
+
+  // =========================================================================
+  // 1. MULTI-BAND DUSK & SYNTHWAVE SKY (y = 0..45) WITH ORDERED DITHERING
+  // =========================================================================
+  fillRect(0, 0, w, 12, '#060814');
+  fillRect(0, 12, w, 11, '#0b1024');
+  fillRect(0, 23, w, 11, '#141336');
+  fillRect(0, 34, w, 12, '#241445');
+
+  // Pixel dither seams between sky bands
+  for (let x = 0; x < w; x += 2) {
+    setPx(x, 12, '#060814');
+    setPx(x + 1, 11, '#0b1024');
+    setPx(x, 23, '#0b1024');
+    setPx(x + 1, 22, '#141336');
+    setPx(x, 34, '#141336');
+    setPx(x + 1, 33, '#241445');
+  }
+
+  // Twinkling stars & constellations in upper sky
+  const starCoords = [
+    [8, 4], [19, 7], [28, 3], [41, 6], [55, 4], [67, 8], [79, 3],
+    [92, 6], [106, 4], [118, 7], [131, 3], [139, 9], [14, 15],
+    [49, 14], [73, 13], [101, 15], [124, 12], [62, 18]
+  ];
+  starCoords.forEach(([sx, sy], idx) => {
+    const twinkle = (idx + f) % 4 === 0;
+    const col = idx % 4 === 0 ? '#3cffd0' : idx % 3 === 0 ? '#ffe600' : '#ffffff';
+    setPx(sx, sy, twinkle ? '#ffffff' : col);
+    if (twinkle && idx % 2 === 0) {
+      setPx(sx - 1, sy, '#38bdf8');
+      setPx(sx + 1, sy, '#38bdf8');
+      setPx(sx, sy - 1, '#38bdf8');
+      setPx(sx, sy + 1, '#38bdf8');
+    }
+  });
+
+  // Distant ringed cyber-moon in upper-left sky (cx=22, cy=11)
+  for (let py = -4; py <= 4; py++) {
+    for (let px = -4; px <= 4; px++) {
+      if (px * px + py * py <= 16) {
+        setPx(22 + px, 11 + py, px + py < 0 ? '#3cffd0' : '#0284c7');
+      }
+    }
+  }
+  fillRect(15, 11, 14, 1, '#ffffff');
+  fillRect(17, 12, 10, 1, '#3cffd0');
+
+  // =========================================================================
+  // 2. RETRO SYNTHWAVE SEGMENTED SUN (cx=56, cy=28, r=14)
+  // =========================================================================
+  const sunCx = 56;
+  const sunCy = 28;
+  const sunR = 14;
+  for (let py = -sunR; py <= sunR; py++) {
+    const absY = sunCy + py;
+    // Outrun scanline gaps in lower half of sun
+    if (py === 3 || py === 6 || py === 9 || py === 11 || py === 12) continue;
+    const rowColor =
+      py < -6 ? '#ffe600' :
+      py < -1 ? '#ff9900' :
+      py < 5 ? '#ff5500' : '#ff2a85';
+    for (let px = -sunR; px <= sunR; px++) {
+      if (px * px + py * py <= sunR * sunR) {
+        setPx(sunCx + px, absY, rowColor);
+      }
+    }
+  }
+
+  // =========================================================================
+  // 3. PARALLAX CYBERPUNK MEGACITY SKYLINE (SCROLLS LEFT AS MECHA ADVANCES)
+  // =========================================================================
+  const wrapX = (val) => ((val % w) + w) % w;
+  const farScroll = Math.floor(f / 2);
+  const midScroll = f;
+
+  // Far silhouette towers scrolling slowly left
+  const farTowers = [
+    [2, 22, 10], [16, 18, 12], [32, 24, 9], [45, 20, 11],
+    [60, 25, 9], [74, 21, 12], [90, 19, 10], [104, 24, 11],
+    [120, 20, 11], [134, 16, 10]
+  ];
+  farTowers.forEach(([baseBx, by, bw], idx) => {
+    const bx = wrapX(baseBx - farScroll);
+    if (bx + bw <= w) {
+      fillRect(bx, by, bw, 45 - by, '#11162b');
+    } else {
+      const w1 = w - bx;
+      fillRect(bx, by, w1, 45 - by, '#11162b');
+      fillRect(0, by, bw - w1, 45 - by, '#11162b');
+    }
+    const spireX = wrapX(bx + Math.floor(bw / 2));
+    fillRect(spireX, by - 4, 1, 4, '#334155');
+    setPx(spireX, by - 5, (idx + f) % 2 === 0 ? '#ff2a85' : '#3cffd0');
+  });
+
+  // Mid-ground detailed skyscrapers scrolling left
+  const midTowers = [
+    { x: 0, y: 26, w: 10, trim: '#3cffd0' },
+    { x: 14, y: 21, w: 11, trim: '#ff2a85' },
+    { x: 29, y: 28, w: 10, trim: '#5200ff' },
+    { x: 43, y: 24, w: 12, trim: '#ffe600' },
+    { x: 59, y: 30, w: 10, trim: '#3cffd0' },
+    { x: 73, y: 25, w: 12, trim: '#ff2a85' },
+    { x: 89, y: 29, w: 10, trim: '#38bdf8' },
+    { x: 103, y: 22, w: 12, trim: '#ffe600' },
+    { x: 119, y: 24, w: 11, trim: '#3cffd0' },
+    { x: 133, y: 27, w: 10, trim: '#ff2a85' }
+  ];
+  midTowers.forEach((t, idx) => {
+    const tx = wrapX(t.x - midScroll);
+    for (let dx = 0; dx < t.w; dx++) {
+      const colX = wrapX(tx + dx);
+      fillRect(colX, t.y, 1, 45 - t.y, '#171f3a');
+      setPx(colX, t.y, t.trim);
+    }
+    if (idx % 2 === 1) {
+      fillRect(wrapX(tx + t.w - 2), t.y + 3, 1, 9, t.trim);
+    }
+    for (let wy = t.y + 3; wy < 43; wy += 3) {
+      for (let wxOff = 2; wxOff < t.w - 2; wxOff += 2) {
+        if ((wxOff + wy + idx) % 3 !== 0) {
+          const winCol = (wxOff + wy) % 5 === 0 ? '#ffe600' : (wxOff + idx) % 2 === 0 ? '#3cffd0' : '#ff2a85';
+          setPx(wrapX(tx + wxOff), wy, winCol);
+        }
+      }
+    }
+  });
+
+  // Flying cyber-spinner hovercars streaking through sky
+  const car1X = (18 + f * 5) % w;
+  fillRect(car1X, 16, 4, 2, '#38bdf8');
+  setPx(car1X + 4, 16, '#ffffff');
+  fillRect(Math.max(0, car1X - 5), 16, 5, 1, '#ff2a85');
+
+  const car2X = wrapX(110 - f * 4);
+  fillRect(car2X, 20, 4, 2, '#ffe600');
+  fillRect(wrapX(car2X + 4), 20, 5, 1, '#3cffd0');
+
+  // =========================================================================
+  // 4. FORWARD-SCROLLING NEON HIGHWAY GROUND (SCROLLS LEFT AT -2PX/FRAME)
+  // =========================================================================
+  fillRect(0, 45, w, 19, '#090d1a');
+  fillRect(0, 45, w, 1, '#ff2a85');
+  fillRect(0, 46, w, 1, '#3cffd0');
+
+  // Horizontal perspective road lines
+  [48, 50, 53, 57, 62].forEach((gy, idx) => {
+    fillRect(0, gy, w, 1, idx % 2 === 0 ? '#1e293b' : '#2e1065');
+  });
+
+  // Ground road ties & neon curb markers scrolling strictly LEFT (-2px per frame)
+  // This matches the planted foot's -2px/frame backward push so the foot never slips!
+  const groundShift = (( -f * 2 ) % 12 + 12) % 12;
+  for (let gx = groundShift - 12; gx < w + 12; gx += 12) {
+    const topX = gx + 5;
+    for (let step = 0; step <= 16; step++) {
+      const px = Math.round(topX + ((gx - topX) * step) / 16);
+      const py = 47 + step;
+      setPx(px, py, step > 10 ? '#5200ff' : '#312e81');
+    }
+    // Neon road track markers under Mechagodzilla's feet (y = 55)
+    fillRect(gx, 55, 4, 1, '#38bdf8');
+  }
+
+  // =========================================================================
+  // 5. TOWERING MECHAGODZILLA MARCHING FORWARD (8-Frame Biomechanical Stride)
+  // =========================================================================
+  const walkPhase = f % 8;
+  // Natural bipedal walk bounce (dips on weight-bearing frames 1 & 5, rises on push-off 3 & 7)
+  const torsoBob = (walkPhase % 4 === 1) ? 1 : (walkPhase % 4 === 3) ? -1 : 0;
+  const firingBeam = walkPhase === 2 || walkPhase === 3 || walkPhase === 4 || walkPhase === 5;
+  const charging = walkPhase === 1;
+  const mx = 74; // Mechagodzilla core X
+  const my = 6 + torsoBob; // Mechagodzilla top Y
+
+  // Helper to draw an articulated 2-segment Kaiju Mecha Leg (Thigh + Shin + 3-Toed Foot)
+  // Clockwise trajectory facing right:
+  // - Stance (p=0..3): planted on ground (footDy=0), moves LEFT (-2px/frame: +4 -> +2 -> 0 -> -2)
+  // - Swing  (p=4..7): knee lifts HIGH in front, foot lifts 3..5px into air and swings RIGHT (-2 -> +1 -> +5 -> +5)
+  const getLegKinematics = (p) => {
+    const table = [
+      { kneeDx: 3, kneeDy: 0,  footDx: 4,  footDy: 0,  stomp: true  }, // p=0: Front Stomp Contact
+      { kneeDx: 2, kneeDy: 1,  footDx: 2,  footDy: 0,  stomp: false }, // p=1: Weight Bearing (moves left -2px)
+      { kneeDx: 1, kneeDy: 0,  footDx: 0,  footDy: 0,  stomp: false }, // p=2: Mid-Stance Passing (moves left -2px)
+      { kneeDx: 0, kneeDy: 0,  footDx: -2, footDy: 0,  stomp: false }, // p=3: Late Stance Push-Off (moves left -2px)
+      { kneeDx: 2, kneeDy: -2, footDx: -2, footDy: -3, stomp: false }, // p=4: Lift Off Ground (knee bends forward, foot up 3px)
+      { kneeDx: 5, kneeDy: -4, footDx: 1,  footDy: -5, stomp: false }, // p=5: High-Knee Mid-Swing (foot 5px high in air, swinging right!)
+      { kneeDx: 6, kneeDy: -3, footDx: 5,  footDy: -4, stomp: false }, // p=6: Forward Reach in Air (extended forward in air!)
+      { kneeDx: 4, kneeDy: -1, footDx: 5,  footDy: -1, stomp: false }  // p=7: Stomp Descent (descending to strike at p=0)
+    ];
+    return table[p];
+  };
+
+  const nearLeg = getLegKinematics(walkPhase);
+  const farLeg = getLegKinematics((walkPhase + 4) % 8);
+
+  // --- A. Far Right Leg (Drawn behind torso, offset 180° in walk cycle) ---
+  const farHipX = mx + 8;
+  const farKneeX = farHipX + farLeg.kneeDx;
+  const farKneeY = 44 + farLeg.kneeDy;
+  const farFootX = farHipX + farLeg.footDx;
+  const farFootY = 53 + farLeg.footDy;
+
+  // Far Thigh (Hip to Knee)
+  fillRect(farHipX, 36 + torsoBob, 8, farKneeY - (36 + torsoBob) + 2, '#0f172a');
+  fillRect(farHipX + 1, 37 + torsoBob, 6, farKneeY - (37 + torsoBob) + 1, '#1e293b');
+  // Far Knee Piston & Shin (Knee to Foot)
+  fillRect(farKneeX, farKneeY, 7, farFootY - farKneeY + 1, '#1e293b');
+  fillRect(farKneeX + 1, farKneeY + 1, 5, Math.max(2, farFootY - farKneeY - 1), '#334155');
+  setPx(farKneeX + 5, farKneeY + 1, '#00d2ff'); // Far knee joint light
+  // Far 3-Toed Clawed Foot
+  fillRect(farFootX - 1, farFootY, 11, 3, '#0f172a');
+  fillRect(farFootX, farFootY + 1, 9, 2, '#334155');
+  fillRect(farFootX + 9, farFootY + 1, 2, 2, '#94a3b8'); // Far metal claws
+  if (farLeg.stomp) {
+    fillRect(farFootX - 2, 56, 14, 1, '#3cffd0');
+    setPx(farFootX + 12, 55, '#ffe600');
+  }
+
+  // --- B. Sweeping Segmented Mechanical Tail (Counter-balancing the stride) ---
+  const tailSway = (walkPhase === 1 || walkPhase === 2 || walkPhase === 5 || walkPhase === 6) ? -1 : 0;
+  fillRect(mx - 24, 48 + tailSway, 6, 3, '#334155');
+  fillRect(mx - 23, 48 + tailSway, 4, 1, '#94a3b8');
+  fillRect(mx - 26, 47 + tailSway, 3, 2, '#3cffd0'); // Plasma tail blade tip
+
+  fillRect(mx - 19, 46 + tailSway, 7, 4, '#1e293b');
+  fillRect(mx - 18, 46 + tailSway, 5, 2, '#64748b');
+
+  fillRect(mx - 13, 43 + torsoBob, 8, 6, '#1e293b');
+  fillRect(mx - 12, 44 + torsoBob, 6, 4, '#475569');
+  fillRect(mx - 12, 43 + torsoBob, 5, 1, '#94a3b8');
+
+  fillRect(mx - 6, 39 + torsoBob, 9, 8, '#1e293b');
+  fillRect(mx - 5, 40 + torsoBob, 7, 6, '#475569');
+  fillRect(mx - 4, 40 + torsoBob, 5, 1, '#cbd5e1');
+
+  // --- C. Jagged Godzilla Atomic Dorsal Plates (7 Spines up the Back) ---
+  const dorsalSpines = [
+    { x: mx - 16, y: 43 + tailSway, w: 3, h: 3 },
+    { x: mx - 10, y: 39 + torsoBob, w: 3, h: 4 },
+    { x: mx - 5, y: 34 + torsoBob, w: 4, h: 5 },
+    { x: mx - 4, y: 27 + torsoBob, w: 5, h: 5 },
+    { x: mx - 3, y: 20 + torsoBob, w: 5, h: 5 },
+    { x: mx - 2, y: 14 + torsoBob, w: 4, h: 4 },
+    { x: mx, y: 9 + torsoBob, w: 3, h: 4 }
+  ];
+  dorsalSpines.forEach((sp, idx) => {
+    const isCharged = firingBeam || (charging && idx < 5) || idx === f % 7;
+    const outerCol = isCharged ? '#00d2ff' : '#475569';
+    const innerCol = isCharged ? '#3cffd0' : '#94a3b8';
+    fillRect(sp.x, sp.y, sp.w, sp.h, outerCol);
+    fillRect(sp.x + 1, sp.y + 1, Math.max(1, sp.w - 1), Math.max(1, sp.h - 2), innerCol);
+    setPx(sp.x, sp.y, isCharged ? '#ffffff' : '#e2e8f0');
+    setPx(sp.x + 1, sp.y - 1, isCharged ? '#ffffff' : '#94a3b8');
+  });
+
+  // --- D. Upright Armored Kaiju Torso & Abdominal Hydraulics ---
+  fillRect(mx + 1, my + 10, 16, 22, '#1e293b');
+  fillRect(mx + 2, my + 11, 14, 20, '#334155');
+  fillRect(mx + 3, my + 12, 13, 8, '#64748b');
+  fillRect(mx + 4, my + 12, 11, 2, '#cbd5e1');
+  for (let ay = my + 21; ay <= my + 29; ay += 3) {
+    fillRect(mx + 4, ay, 11, 2, '#64748b');
+    fillRect(mx + 5, ay, 9, 1, '#94a3b8');
+  }
+
+  // Twin Shoulder Missile Pods
+  fillRect(mx + 2, my + 10, 6, 4, '#475569');
+  fillRect(mx + 3, my + 9, 4, 1, '#e2e8f0');
+  setPx(mx + 7, my + 11, '#ff2a85');
+  setPx(mx + 7, my + 12, '#ffe600');
+
+  // Chest Absolute Zero / Maser Cannon Core
+  fillRect(mx + 13, my + 14, 5, 6, '#0f172a');
+  fillRect(mx + 14, my + 15, 4, 4, firingBeam ? '#ff2a85' : '#00d2ff');
+  fillRect(mx + 15, my + 16, 2, 2, firingBeam ? '#ffe600' : '#3cffd0');
+  setPx(mx + 15, my + 16, '#ffffff');
+
+  // --- E. Near Left Leg (Articulated Thigh + High-Knee Lift + Heavy 3-Toed Foot) ---
+  const nearHipX = mx + 3;
+  const nearKneeX = nearHipX + nearLeg.kneeDx;
+  const nearKneeY = 44 + nearLeg.kneeDy;
+  const nearFootX = nearHipX + nearLeg.footDx;
+  const nearFootY = 53 + nearLeg.footDy;
+
+  // Armored Thigh Plate (connects Hip to Knee)
+  fillRect(nearHipX, 35 + torsoBob, 9, nearKneeY - (35 + torsoBob) + 2, '#1e293b');
+  fillRect(nearHipX + 1, 36 + torsoBob, 7, nearKneeY - (36 + torsoBob) + 1, '#475569');
+  fillRect(nearHipX + 2, 37 + torsoBob, 5, Math.max(2, nearKneeY - (37 + torsoBob)), '#64748b');
+  fillRect(nearHipX + 3, 37 + torsoBob, 4, 1, '#cbd5e1');
+
+  // Glowing Knee Joint Thruster & Heavy Shin Greave (connects Knee to Foot)
+  fillRect(nearKneeX - 1, nearKneeY, 8, nearFootY - nearKneeY + 1, '#1e293b');
+  fillRect(nearKneeX, nearKneeY + 1, 6, Math.max(2, nearFootY - nearKneeY), '#475569');
+  fillRect(nearKneeX + 1, nearKneeY + 1, 4, Math.max(2, nearFootY - nearKneeY - 1), '#94a3b8');
+  // Bright Cyan Knee Armor Booster Vent (makes knee lift unmistakably clear!)
+  fillRect(nearKneeX + 2, nearKneeY, 4, 2, '#3cffd0');
+  setPx(nearKneeX + 4, nearKneeY, '#ffffff');
+
+  // Heavy 3-Toed Kaiju Foot
+  fillRect(nearFootX - 1, nearFootY, 12, 4, '#1e293b');
+  fillRect(nearFootX, nearFootY + 1, 10, 2, '#64748b');
+  fillRect(nearFootX + 1, nearFootY, 8, 1, '#cbd5e1');
+  // Razor Chrome Front Claws
+  fillRect(nearFootX + 10, nearFootY + 1, 2, 2, '#ffffff');
+  setPx(nearFootX + 11, nearFootY + 3, '#cbd5e1');
+
+  // Ground Stomp Shockwave when Near Foot slams down in front (p=0)
+  if (nearLeg.stomp) {
+    fillRect(nearFootX - 3, 57, 16, 1, '#3cffd0');
+    setPx(nearFootX - 4, 56, '#ffe600');
+    setPx(nearFootX + 13, 56, '#ff2a85');
+  }
+
+  // --- F. Sculpted Mechagodzilla Head, Crest & Glowing Cyber-Eyes ---
+  fillRect(mx + 3, my + 6, 10, 5, '#334155');
+  fillRect(mx + 4, my + 7, 8, 1, '#94a3b8');
+  fillRect(mx + 4, my + 9, 8, 1, '#94a3b8');
+
+  fillRect(mx + 3, my, 13, 6, '#475569');
+  fillRect(mx + 4, my + 1, 12, 4, '#94a3b8');
+  fillRect(mx + 5, my, 9, 1, '#e2e8f0');
+  fillRect(mx + 4, my - 2, 3, 2, '#cbd5e1');
+  setPx(mx + 4, my - 3, '#ffffff');
+
+  fillRect(mx + 15, my + 2, 7, 4, '#64748b');
+  fillRect(mx + 15, my + 2, 6, 2, '#cbd5e1');
+  setPx(mx + 20, my + 3, '#0f172a');
+
+  fillRect(mx + 10, my + 2, 4, 2, '#ff2a85');
+  fillRect(mx + 11, my + 2, 3, 1, '#ffe600');
+  setPx(mx + 12, my + 2, '#ffffff');
+  setPx(mx + 11, my + 4, '#ff2a85');
+
+  for (let tx = mx + 14; tx <= mx + 20; tx += 2) {
+    setPx(tx, my + 6, '#ffffff');
+  }
+
+  const jawOpenOffset = firingBeam ? 3 : charging ? 1 : 0;
+  fillRect(mx + 9, my + 6 + jawOpenOffset, 12, 3, '#334155');
+  fillRect(mx + 10, my + 7 + jawOpenOffset, 10, 1, '#94a3b8');
+  for (let tx = mx + 15; tx <= mx + 19; tx += 2) {
+    setPx(tx, my + 5 + jawOpenOffset, '#ffffff');
+  }
+
+  // --- G. Locked Wrist-Laser Arms & Chrome Claws ---
+  fillRect(mx + 7, my + 13, 5, 6, '#334155');
+  fillRect(mx + 8, my + 14, 3, 4, '#94a3b8');
+  fillRect(mx + 11, my + 16, 9, 4, '#475569');
+  fillRect(mx + 12, my + 16, 7, 2, '#cbd5e1');
+  fillRect(mx + 13, my + 18, 5, 1, '#00d2ff');
+  fillRect(mx + 20, my + 16, 3, 1, '#ffffff');
+  fillRect(mx + 20, my + 18, 3, 1, '#e2e8f0');
+  setPx(mx + 22, my + 17, '#3cffd0');
+
+  // --- H. PROTON SCREAM ATOMIC LASER BEAM (Firing from Jaws across the Sky!) ---
+  if (charging) {
+    fillRect(mx + 19, my + 5, 4, 3, '#3cffd0');
+    fillRect(mx + 20, my + 6, 2, 1, '#ffffff');
+  } else if (firingBeam) {
+    const beamY = my + 6;
+    const beamLen = w - (mx + 20);
+    fillRect(mx + 19, beamY - 1, beamLen, 5, '#00d2ff');
+    fillRect(mx + 18, beamY, beamLen, 3, '#3cffd0');
+    fillRect(mx + 17, beamY + 1, beamLen, 1, '#ffffff');
+
+    for (let rxRing = mx + 26 + (f % 2) * 4; rxRing < w - 4; rxRing += 10) {
+      fillRect(rxRing, beamY - 3, 2, 9, '#ff2a85');
+      fillRect(rxRing, beamY - 2, 2, 7, '#ffe600');
+      fillRect(rxRing, beamY, 2, 3, '#ffffff');
+    }
+  }
+
+  const frameStrip = document.getElementById('heroFrameStrip');
+  if (frameStrip) {
+    frameStrip.querySelectorAll('.hud-frame-dot').forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === heroShowcaseState.frameIndex % 6);
+    });
+  }
 }
 
 // Global Animation Ticker
@@ -1764,9 +2184,9 @@ function startGlobalAnimationLoop() {
   setInterval(() => {
     animTick += 1;
 
-    // Animate Flagship Pixel Art Showcase
-    if (heroShowcaseState.project && heroShowcaseState.project.frames.length > 1) {
-      heroShowcaseState.frameIndex = (heroShowcaseState.frameIndex + 1) % heroShowcaseState.project.frames.length;
+    // Animate Flagship Pixel Art Showcase continuously (8-frame stride + scrolling skyline)
+    if (heroShowcaseState.project) {
+      heroShowcaseState.frameIndex += 1;
       renderHeroShowcaseCanvas();
     }
 
@@ -1923,11 +2343,15 @@ function bindAppControls() {
     switchPage('studio');
     showToast('Started new blank 32×32 canvas');
   });
-  document.getElementById('tryTemplateBtn').addEventListener('click', () => {
-    loadStudioTemplate('spaceship');
-    switchPage('studio');
-    showToast('Loaded Void Cruiser in Studio');
-  });
+  const tryBtn = document.getElementById('tryTemplateBtn');
+  if (tryBtn) {
+    tryBtn.addEventListener('click', () => {
+      loadStudioTemplate('dino');
+      document.getElementById('studioProjectTitle').value = 'Cyber Rex';
+      switchPage('studio');
+      showToast('Loaded Cyber Rex in Studio');
+    });
+  }
 
   document.getElementById('stampDuckBtn').addEventListener('click', stampPartySprite);
 
@@ -2184,11 +2608,24 @@ function bindAppControls() {
 
   // Converter Modal Controls
   const openConverter = () => {
+    playSfx('blip');
     runImageToPixelConversion();
     document.getElementById('converterModal').classList.remove('hidden');
   };
   document.getElementById('convertImageBtn').addEventListener('click', openConverter);
   document.getElementById('studioConvertBtn').addEventListener('click', openConverter);
+  const heroConvBtn = document.getElementById('heroOpenConverterBtn');
+  if (heroConvBtn) heroConvBtn.addEventListener('click', openConverter);
+  const bentoConvCard = document.getElementById('bentoConverterCard');
+  if (bentoConvCard) {
+    bentoConvCard.addEventListener('click', openConverter);
+    bentoConvCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openConverter();
+      }
+    });
+  }
   document.getElementById('closeConverterModalBtn').addEventListener('click', () => {
     document.getElementById('converterModal').classList.add('hidden');
   });

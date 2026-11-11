@@ -1,5 +1,5 @@
-import { ArrowRight } from "lucide-react";
 import HeroShowcaseCanvas from "@/components/HeroShowcaseCanvas";
+import Button from "@/components/ui/Button";
 
 export default function HeroBanner() {
     return (
@@ -12,23 +12,12 @@ export default function HeroBanner() {
                         ANIMATE IN <span className="text-verge-ultraviolet">REALTIME</span>
                     </div>
                     <div className="flex gap-2 text-xs">
-                        <button
-                            className="group border rounded-full w-36 py-2.5 font-bold tracking-wider border-transparent
-                            transition-all cursor-pointer flex items-center justify-center bg-jelly-mint text-black"
-                        >
-                            <span>LAUNCH STUDIO</span>
-                            <ArrowRight
-                                className="w-0 opacity-0 group-hover:w-4 group-hover:ml-1 group-hover:opacity-100 transition-all duration-200 overflow-hidden shrink-0"
-                                size={16}
-                            />
-                        </button>
-                        <button
-                            className="border rounded-full px-6 py-2.5 font-bold tracking-wider border-verge-ultraviolet
-                        hover:bg-verge-ultraviolet transition cursor-pointer"
-                        >
+                        <Button variant="primary" showArrow className="w-36 px-0">
+                            LAUNCH STUDIO
+                        </Button>
+                        <Button variant="secondary">
                             EXPLORE COMMUNITY
-                        </button>
-
+                        </Button>
                     </div>
                 </div>
             </div>

@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Plus, User, ArrowRight } from "lucide-react";
+import { Search, Plus, User } from "lucide-react";
 import { useState } from "react";
 import { navItems, DEFAULT_ACTIVE_TAB } from "@/constants/navigation";
+import Button from "@/components/ui/Button";
 
 export default function Navbar() {
   const [activeTab, setActiveTab] = useState<number>(DEFAULT_ACTIVE_TAB);
@@ -53,33 +54,20 @@ export default function Navbar() {
       </ul>
 
       <div className="flex gap-2">
-        <button
-          className="border rounded-full px-6 py-2.5 font-bold tracking-wider border-verge-ultraviolet
-          hover:bg-verge-ultraviolet transition cursor-pointer"
-        >
-          IMAGE TO PIXEL
-        </button>
+        <Button variant="secondary">IMAGE TO PIXEL</Button>
         {isLogin ? (
-          <button
-            className="border rounded-full px-6 py-2.5 font-bold tracking-wider border-transparent gap-1
-            hover:bg-gray-primary transition cursor-pointer flex items-center bg-jelly-mint text-black
-            hover:shadow-outline"
-          >
-            <Plus size={16} />
-            <span>NEW CANVAS</span>
-          </button>
+          <Button variant="primary-ghost" leftIcon={<Plus size={16} />}>
+            NEW CANVAS
+          </Button>
         ) : (
-          <button
-            className="group border rounded-full w-28 py-2.5 font-bold tracking-wider border-transparent
-            transition-all cursor-pointer flex items-center justify-center bg-jelly-mint text-black"
+          <Button
+            variant="primary"
+            leftIcon={<User size={16} />}
+            showArrow
+            className="w-28 px-0"
           >
-            <User size={16} className="mr-1 shrink-0" />
-            <span>LOGIN</span>
-            <ArrowRight
-              className="w-0 opacity-0 group-hover:w-4 group-hover:ml-1 group-hover:opacity-100 transition-all duration-200 overflow-hidden shrink-0"
-              size={16}
-            />
-          </button>
+            LOGIN
+          </Button>
         )}
       </div>
     </nav>

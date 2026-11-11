@@ -394,10 +394,10 @@
       <div class="title-row">
         <div>
           <h1>Pixora / Pixaura Code Review &amp; Audit</h1>
-          <div class="subtitle">Full codebase inspection comparing <code>frontend/</code> and the root prototype against <code>spec/TECHNICAL_SPEC.md</code> and <code>design.md</code>.</div>
+          <div class="subtitle">Full codebase inspection of <code>frontend/</code> (including uncommitted changes) against <code>spec/TECHNICAL_SPEC.md</code> and <code>design.md</code>.</div>
         </div>
         <div class="timestamp-badge">
-          <span>🕒 Reviewed: 2026-11-07</span>
+          <span>🕒 Reviewed: 2026-11-11</span>
         </div>
       </div>
     </header>
@@ -405,324 +405,320 @@
     <!-- Overall Readiness Scorecard -->
     <div class="scorecard-grid">
       <div class="scorecard-card">
-        <div class="scorecard-label">TypeScript &amp; ESLint</div>
-        <div class="scorecard-value" style="color: #22c55e;">0 Errors</div>
-        <div class="scorecard-detail">Clean <code>tsc --noEmit</code> &amp; ESLint 9 pass</div>
+        <div class="scorecard-label">Home / Landing UI</div>
+        <div class="scorecard-value" style="color: #38bdf8;">In Progress</div>
+        <div class="scorecard-detail"><code>Navbar</code>, <code>HeroBanner</code>, <code>Divider</code> &amp; <code>CommunityHome</code> added</div>
       </div>
       <div class="scorecard-card">
-        <div class="scorecard-label">Database Schema</div>
-        <div class="scorecard-value" style="color: #f59e0b;">Needs Constraints</div>
-        <div class="scorecard-detail">13 tables defined; missing unique/check constraints</div>
+        <div class="scorecard-label">CSS &amp; Typography</div>
+        <div class="scorecard-value" style="color: #ef4444;">Cyclic Vars</div>
+        <div class="scorecard-detail">Self-referential <code>--font-*</code> variables in <code>globals.css</code></div>
       </div>
       <div class="scorecard-card">
-        <div class="scorecard-label">Next.js App &amp; Engine</div>
-        <div class="scorecard-value" style="color: #f59e0b;">Scaffold Only</div>
-        <div class="scorecard-detail">Routes &amp; studio folders are currently stubs</div>
+        <div class="scorecard-label">Database &amp; Security</div>
+        <div class="scorecard-value" style="color: #f59e0b;">Needs Fixes</div>
+        <div class="scorecard-detail">Missing <code>cels</code> unique index; hardcoded fallback secret in <code>env.ts</code></div>
       </div>
       <div class="scorecard-card">
-        <div class="scorecard-label">Root Prototype</div>
-        <div class="scorecard-value" style="color: #38bdf8;">Functional Ref</div>
-        <div class="scorecard-detail">2,514-line vanilla prototype ready to port</div>
+        <div class="scorecard-label">State &amp; Local DB</div>
+        <div class="scorecard-value" style="color: #f59e0b;">Scaffolded</div>
+        <div class="scorecard-detail">Zustand stores created; <code>local-db.ts</code> is an interface stub</div>
       </div>
     </div>
 
-    <!-- Section 1: Executive Summary & Completed Foundation -->
+    <!-- Section 1: Recent Changes & Architecture Overview -->
     <section class="border-success">
       <div class="section-header">
         <div class="section-title">
-          <span>✅ 1. Executive Summary &amp; Verified Foundation</span>
+          <span>✅ 1. Architecture &amp; Recent Code Summary</span>
         </div>
-        <span class="badge badge-success">Foundation Passing</span>
+        <span class="badge badge-info">Current State</span>
       </div>
       <p>
-        The repository currently bridges two stages: a rich, working vanilla JS/HTML/CSS prototype at the repository root (<code>index.html</code>, <code>script.js</code>, <code>styles.css</code>) and a newly scaffolded <strong>Next.js 16.4 + React 19 + Tailwind CSS v4 + Drizzle ORM</strong> application inside <code>frontend/</code>.
+        Pixora is migrating from the root single-page vanilla prototype (<code>index.html</code>, <code>script.js</code>, <code>styles.css</code>) into a <strong>Next.js 16.4.4 / React 19.3.0 / Tailwind CSS v4 / Drizzle ORM</strong> application in <code>frontend/</code>.
       </p>
 
       <div class="table-container">
         <table>
           <thead>
             <tr>
-              <th>Area</th>
+              <th>Area / Module</th>
               <th>Status</th>
-              <th>Verification Summary</th>
+              <th>Files &amp; Summary</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Type Checking &amp; Linting</strong></td>
-              <td><span class="badge badge-success">Passed</span></td>
-              <td><code>npx tsc --noEmit --incremental false</code> and <code>npm run lint</code> pass with 0 errors across all files in <code>frontend/src/</code>.</td>
+              <td><strong>Home Page &amp; Hero Showcase</strong></td>
+              <td><span class="badge badge-info">Active Dev</span></td>
+              <td><code>src/app/(public)/page.tsx</code> renders <code>Navbar</code>, <code>HeroBanner</code> (with procedural 144&times;64 Mechagodzilla canvas in <code>HeroShowcaseCanvas.tsx</code>), and uncommitted <code>Divider</code> + <code>CommunityHome</code> components.</td>
             </tr>
             <tr>
-              <td><strong>Database ORM Setup</strong></td>
+              <td><strong>Design System Tokens</strong></td>
+              <td><span class="badge badge-warning">Partial</span></td>
+              <td>The Verge-inspired palette (<code>#131313</code>, <code>#3cffd0</code>, <code>#5200ff</code>) and Google Fonts (<code>Anton</code>, <code>Space Grotesk</code>, <code>Space Mono</code>, <code>Newsreader</code>) added in <code>layout.tsx</code> and <code>globals.css</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Client State &amp; Offline DB</strong></td>
+              <td><span class="badge badge-warning">Stubbed</span></td>
+              <td><code>useStudioStore.ts</code> and <code>useTimelineStore.ts</code> implemented with Zustand; <code>src/db/local-db.ts</code> defines <code>LocalProjectRecord</code> interface.</td>
+            </tr>
+            <tr>
+              <td><strong>PostgreSQL Schema</strong></td>
               <td><span class="badge badge-success">Configured</span></td>
-              <td>Drizzle ORM connection pool in <code>frontend/src/lib/db/index.ts</code> and all 13 tables + relational mappings in <code>frontend/src/lib/db/schema.ts</code>.</td>
-            </tr>
-            <tr>
-              <td><strong>Core Studio Packages</strong></td>
-              <td><span class="badge badge-success">Installed</span></td>
-              <td><code>zustand</code>, <code>immer</code>, <code>@dnd-kit/*</code>, <code>dexie</code>, <code>gifenc</code>, <code>upng-js</code>, <code>zod</code>, <code>react-hook-form</code>, and <code>lucide-react</code> installed.</td>
+              <td>13 tables + relations in <code>src/db/schema.ts</code> and connection pool singleton in <code>src/db/index.ts</code>.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- Section 2: Database & Configuration Findings -->
+    <!-- Section 2: Bugs & Functional Issues -->
     <section class="border-critical">
       <div class="section-header">
         <div class="section-title">
-          <span>🗄️ 2. Database &amp; Configuration Findings (Bugs &amp; Spec Gaps)</span>
+          <span>🐛 2. Bugs &amp; Functional Issues</span>
         </div>
         <span class="badge badge-critical">Action Required</span>
       </div>
 
       <div class="finding-card">
         <div class="finding-header">
-          <span class="finding-title">2.1 Missing Unique Constraint on <code>cels (frame_id, layer_id)</code> &amp; <code>posts (project_id)</code></span>
+          <span class="finding-title">2.1 Self-Referential CSS Font Variables in Tailwind v4</span>
           <span class="badge badge-critical">High Severity</span>
         </div>
-        <div class="finding-meta">File: <code>frontend/src/lib/db/schema.ts</code> (Lines 113–161, 288)</div>
+        <div class="finding-meta">Files: <code>frontend/src/app/globals.css</code> (Lines 18–23) &amp; <code>frontend/src/app/layout.tsx</code> (Lines 5–28)</div>
         <p>
-          Per <code>spec/TECHNICAL_SPEC.md</code> §8.1, each cel represents the unique intersection of a frame and layer (<code>UNIQUE (frame_id, layer_id)</code>), which is required for batch delta upserts (<code>ON CONFLICT (frame_id, layer_id) DO UPDATE</code>) in <code>PUT /api/projects/:id/sync</code>. Currently, <code>idx_cels_frame_layer</code> is defined as a non-unique <code>index()</code> instead of <code>uniqueIndex()</code>.
+          In <code>layout.tsx</code>, <code>next/font/google</code> binds its CSS variables to <code>--font-display</code>, <code>--font-sans</code>, <code>--font-mono</code>, and <code>--font-serif</code>. Then <code>globals.css</code> defines:
         </p>
+        <pre><code>@theme inline {
+  --font-display: var(--font-display), Impact, Helvetica, sans-serif;
+  --font-sans: var(--font-sans), Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-mono), "Courier New", Courier, monospace;
+  --font-serif: var(--font-serif), Georgia, serif;
+}</code></pre>
         <p>
-          Additionally, <code>projectsRelations</code> declares <code>post: one(posts)</code> and the SQL spec specifies <code>project_id UUID UNIQUE REFERENCES projects(id)</code>, but <code>posts.projectId</code> is missing <code>.unique()</code>.
+          Per the CSS Custom Properties specification, a custom property that references itself (<code>--font-display: var(--font-display)</code>) creates a cyclic dependency and evaluates to <code>guaranteed-invalid</code>.
         </p>
-        <pre><code>// Fix in frontend/src/lib/db/schema.ts:
-import { uniqueIndex } from "drizzle-orm/pg-core";
+        <pre><code>// Fix: Use distinct variable names in frontend/src/app/layout.tsx:
+const anton = Anton({ weight: "400", variable: "--font-anton", subsets: ["latin"] });
+const spaceGrotesk = Space_Grotesk({ weight: ["300", "400", "500", "700"], variable: "--font-space-grotesk", subsets: ["latin"] });
+const spaceMono = Space_Mono({ weight: ["400", "700"], variable: "--font-space-mono", subsets: ["latin"] });
+const newsreader = Newsreader({ weight: "400", style: ["normal", "italic"], variable: "--font-newsreader", subsets: ["latin"] });
 
-// In cels table:
-(table) => [
-  uniqueIndex("idx_cels_frame_layer").on(table.frameId, table.layerId),
-]
-
-// In posts table:
-projectId: uuid("project_id").unique().references(() => projects.id, { onDelete: "set null" }),</code></pre>
-      </div>
-
-      <div class="finding-card">
-        <div class="finding-header">
-          <span class="finding-title">2.2 Environment Validation Bypassed in DB Client &amp; Unsafe Production Defaults</span>
-          <span class="badge badge-warning">Medium Severity</span>
-        </div>
-        <div class="finding-meta">Files: <code>frontend/src/config/env.ts</code> (Lines 3–31) &amp; <code>frontend/src/lib/db/index.ts</code> (Lines 9–13)</div>
-        <ul>
-          <li><code>frontend/src/lib/db/index.ts</code> reads <code>process.env.DATABASE_URL</code> directly instead of importing <code>env.DATABASE_URL</code> from <code>@/config/env</code>, bypassing Zod validation.</li>
-          <li><code>envSchema</code> in <code>frontend/src/config/env.ts</code> provides hardcoded <code>.default(...)</code> values for <code>DATABASE_URL</code> and <code>BETTER_AUTH_SECRET</code> (<code>"dev-secret-key-must-be-at-least-32-characters-long!"</code>). In production, missing environment variables will silently fall back to a known public secret instead of failing fast.</li>
-          <li>OAuth variables (<code>GITHUB_CLIENT_ID</code>, <code>GOOGLE_CLIENT_ID</code>, <code>DISCORD_CLIENT_ID</code>, etc.) and <code>STORAGE_REGION</code> defined in <code>frontend/.env.example</code> are omitted from <code>envSchema</code>.</li>
-        </ul>
-      </div>
-
-      <div class="finding-card">
-        <div class="finding-header">
-          <span class="finding-title">2.3 Missing SQL <code>CHECK</code> Constraints &amp; Uninitialized Migrations</span>
-          <span class="badge badge-warning">Medium Severity</span>
-        </div>
-        <div class="finding-meta">Files: <code>frontend/src/lib/db/schema.ts</code> &amp; <code>frontend/drizzle.config.ts</code></div>
-        <p>
-          Domain invariants from <code>spec/TECHNICAL_SPEC.md</code> §8.1 are not yet enforced in Drizzle schema definitions:
-        </p>
-        <ul>
-          <li><code>follows</code>: <code>CHECK (follower_id &lt;&gt; following_id)</code> to prevent users from following themselves.</li>
-          <li><code>projects</code>: <code>width</code> and <code>height</code> between <code>8</code> and <code>512</code>; <code>fps</code> between <code>1</code> and <code>30</code>.</li>
-          <li><code>layers</code> &amp; <code>frames</code>: <code>order_index</code> bounds (<code>0..15</code> for layers, <code>0..63</code> for frames) and <code>opacity</code> (<code>0..100</code>).</li>
-          <li><code>frontend/src/lib/db/migrations</code> referenced in <code>drizzle.config.ts</code> has not been generated yet.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Section 3: Frontend, Routing & Dependencies -->
-    <section class="border-purple">
-      <div class="section-header">
-        <div class="section-title">
-          <span>🧭 3. Frontend Architecture, Routing &amp; Dependency Gaps</span>
-        </div>
-        <span class="badge badge-warning">Architecture Review</span>
-      </div>
-
-      <div class="finding-card">
-        <div class="finding-header">
-          <span class="finding-title">3.1 App Router Structure Diverges from Technical Specification</span>
-          <span class="badge badge-critical">High Severity</span>
-        </div>
-        <div class="finding-meta">Directory: <code>frontend/src/app/</code></div>
-        <p>
-          All feature directories (<code>src/components</code>, <code>src/constant</code>, <code>src/features</code>, <code>src/hooks</code>, <code>src/types</code>) are currently empty, and existing routes are minimal placeholders:
-        </p>
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th>Spec Route</th>
-                <th>Current State in <code>frontend/src/app/</code></th>
-                <th>Gap / Required Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>/</code> (Explore &amp; StoryStream)</td>
-                <td><code>app/page.tsx</code> (Create Next App boilerplate)</td>
-                <td>Port the masthead hero, live canvas showcase, and StoryStream feed from <code>index.html</code>.</td>
-              </tr>
-              <tr>
-                <td><code>/studio</code> &amp; <code>/studio/[projectId]</code></td>
-                <td><span class="badge badge-critical">Missing</span></td>
-                <td>Create client-only studio workspace route with 4-layer canvas stack, tool dock, layer panel, and timeline drawer.</td>
-              </tr>
-              <tr>
-                <td><code>/workspace</code></td>
-                <td>Stubbed at <code>(dashboard)/dashboard/page.tsx</code></td>
-                <td>Align route path to <code>/workspace</code> (or redirect) and build tabs for Drafts, Published Works, Reference Images, and Bookmarks.</td>
-              </tr>
-              <tr>
-                <td><code>/settings</code></td>
-                <td>Stubbed at <code>(dashboard)/setting/page.tsx</code></td>
-                <td>Rename singular <code>/setting</code> folder to <code>/settings</code> to match standard conventions and spec.</td>
-              </tr>
-              <tr>
-                <td><code>/art/[postId]</code> &amp; <code>/u/[username]</code></td>
-                <td><span class="badge badge-critical">Missing</span></td>
-                <td>Implement SSR/ISR Artwork Detail and Creator Profile routes.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="finding-card">
-        <div class="finding-header">
-          <span class="finding-title">3.2 Missing Required Packages in <code>frontend/package.json</code></span>
-          <span class="badge badge-warning">Medium Severity</span>
-        </div>
-        <div class="finding-meta">File: <code>frontend/package.json</code></div>
-        <ul>
-          <li><strong><code>image-q</code></strong>: Required by <code>spec/TECHNICAL_SPEC.md</code> §2 &amp; §6 for Web Worker color quantization (WuQuant/NeuQuant) and Bayer/Floyd-Steinberg dithering.</li>
-          <li><strong><code>better-auth</code></strong>: Environment variables (<code>BETTER_AUTH_SECRET</code>, <code>BETTER_AUTH_URL</code>) are configured, but the package itself is not installed.</li>
-          <li><strong>Radix UI Primitives</strong>: Specified in §2 for accessible dialogs, popovers, sliders, and tooltips, not yet added.</li>
-          <li><strong>Test Runners (<code>vitest</code>, <code>@playwright/test</code>)</strong>: <code>frontend/test/{unit,integration,e2e}</code> directories exist but are empty, and <code>package.json</code> has no <code>test</code> script.</li>
-        </ul>
-      </div>
-
-      <div class="finding-card">
-        <div class="finding-header">
-          <span class="finding-title">3.3 Conflicting Design System Specs &amp; Unported Styling Tokens</span>
-          <span class="badge badge-info">Design Alignment</span>
-        </div>
-        <div class="finding-meta">Files: <code>design.md</code>, <code>design-system/pixaura/MASTER.md</code>, <code>frontend/src/app/globals.css</code>, <code>frontend/src/app/layout.tsx</code></div>
-        <p>
-          There are three conflicting styling definitions across the repository:
-        </p>
-        <ol style="margin-left: 1.5rem; margin-bottom: 0.75rem; color: #cbd5e1;">
-          <li><strong><code>design.md</code> &amp; root <code>styles.css</code></strong>: The Verge-inspired high-contrast darkroom (<code>#131313</code> canvas black, <code>#3cffd0</code> jelly mint, <code>#5200ff</code> ultraviolet; <code>Anton</code>, <code>Space Grotesk</code>, <code>Space Mono</code>, <code>Newsreader</code>).</li>
-          <li><strong><code>design-system/pixaura/MASTER.md</code></strong>: Light-mode <code>#FAFAFA</code> background with <code>#EC4899</code> pink CTA and <code>Press Start 2P</code> / <code>VT323</code> fonts.</li>
-          <li><strong><code>frontend/src/app/layout.tsx</code> &amp; <code>globals.css</code></strong>: Default Next.js <code>Geist</code> fonts and generic light/dark variables.</li>
-        </ol>
-        <p>
-          <strong>Recommendation:</strong> Standardize on <code>design.md</code> (which matches <code>index.html</code> and <code>styles.css</code>), load <code>Anton</code>, <code>Space Grotesk</code>, <code>Space Mono</code>, and <code>Newsreader</code> via <code>next/font/google</code> in <code>layout.tsx</code>, and port the CSS tokens into <code>globals.css</code>.
-        </p>
-      </div>
-    </section>
-
-    <!-- Section 4: Prototype Code Review & Migration Guidance -->
-    <section class="border-cyan">
-      <div class="section-header">
-        <div class="section-title">
-          <span>⚡ 4. Prototype Code Review (<code>script.js</code>) &amp; Engine Porting Guide</span>
-        </div>
-        <span class="badge badge-info">Performance &amp; Memory</span>
-      </div>
-      <p>
-        The root prototype (<code>script.js</code>, 2,514 lines) provides a complete reference implementation of the UI, procedural templates, drawing tools, timeline playback, and image converter. However, when porting this logic into <code>frontend/src/</code>, avoid copying its internal data structures verbatim:
-      </p>
-
-      <div class="finding-card">
-        <div class="finding-header">
-          <span class="finding-title">4.1 Replace Boxed Hex-String Arrays with <code>Uint32Array</code> Cel Buffers</span>
-          <span class="badge badge-warning">Performance Critical</span>
-        </div>
-        <div class="finding-meta">File: <code>script.js</code> (Lines 133–150) vs. <code>spec/TECHNICAL_SPEC.md</code> §4.3</div>
-        <p>
-          In <code>script.js</code>, <code>makeGrid()</code> allocates <code>new Array(size * size).fill(null)</code> storing CSS hex strings (e.g. <code>'#3cffd0'</code>) per pixel, and clones full grids onto <code>undoStack</code>. While fine for a <code>32×32</code> demo (1,024 pixels), a <code>512×512</code> project (262,144 pixels × 16 layers × 64 frames) using boxed JS string arrays will cause severe garbage-collection pauses and out-of-memory crashes.
-        </p>
-        <pre><code>// Prototype (script.js) — DO NOT use for 512x512 studio engine:
-const makeGrid = () => new Array(size * size).fill(null);
-
-// Target Architecture (TECHNICAL_SPEC.md §4.3):
-// Sparse allocation of 32-bit RGBA buffers (0xAABBGGRR on little-endian)
-export interface CelBuffer {
-  id: string;
-  frameId: string;
-  layerId: string;
-  data: Uint32Array; // new Uint32Array(width * height)
-  isDirty: boolean;
+// And reference them in frontend/src/app/globals.css:
+@theme inline {
+  --font-display: var(--font-anton), Impact, Helvetica, sans-serif;
+  --font-sans: var(--font-space-grotesk), Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-space-mono), "Courier New", Courier, monospace;
+  --font-serif: var(--font-newsreader), Georgia, serif;
 }</code></pre>
       </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.2 Root Layout Typos &amp; Default Metadata</span>
+          <span class="badge badge-warning">Low Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/app/layout.tsx</code> (Lines 9, 30–33, 39–40)</div>
+        <ul>
+          <li>Line 9 has a double semicolon: <code>});;</code>.</li>
+          <li>Lines 39–40 interpolate <code>${newsreader.variable}</code> twice in the <code>&lt;html&gt;</code> <code>className</code> string.</li>
+          <li>Lines 30–33 still export default <code>Create Next App</code> metadata instead of Pixora's title and description.</li>
+        </ul>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.3 Navbar Active State &amp; Unwired Navigation / CTA Buttons</span>
+          <span class="badge badge-critical">High Severity</span>
+        </div>
+        <div class="finding-meta">Files: <code>frontend/src/components/Navbar.tsx</code> (Lines 10, 38–83), <code>frontend/src/constants/navigation.ts</code> (Line 7), <code>HeroBanner.tsx</code>, <code>CommunityHome.tsx</code></div>
+        <ul>
+          <li><code>DEFAULT_ACTIVE_TAB</code> is set to <code>NAV_TAB.STUDIO</code> (<code>1</code>), causing the <strong>STUDIO</strong> tab to appear active when visiting the Home page (<code>/</code>).</li>
+          <li>Navigation items render as <code>&lt;li onClick={() =&gt; setActiveTab(item.id)}&gt;</code> without <code>next/link</code> or <code>usePathname()</code>, so clicking <code>HOME</code>, <code>STUDIO</code>, or <code>COMMUNITY</code> does not navigate routes and is inaccessible to keyboard users.</li>
+          <li>Action buttons in <code>Navbar.tsx</code> (<code>IMAGE TO PIXEL</code>, <code>NEW CANVAS</code>, <code>LOGIN</code>), <code>HeroBanner.tsx</code> (<code>LAUNCH STUDIO</code>, <code>EXPLORE COMMUNITY</code>), and <code>CommunityHome.tsx</code> (<code>EXPLORE FULL COMMUNITY</code>) have no <code>Link</code> wrappers or <code>onClick</code> handlers.</li>
+        </ul>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.4 Missing Unique Constraint on <code>cels (frame_id, layer_id)</code></span>
+          <span class="badge badge-critical">High Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/db/schema.ts</code> (Lines 113–128)</div>
+        <p>
+          Per <code>spec/TECHNICAL_SPEC.md</code>, a Cel is uniquely identified by <code>(frame_id, layer_id)</code>. Currently, <code>cels</code> defines a non-unique <code>index("idx_cels_frame_layer").on(table.frameId, table.layerId)</code> instead of <code>uniqueIndex(...)</code>, which allows duplicate cel rows for the same layer/frame and breaks <code>ON CONFLICT (frame_id, layer_id) DO UPDATE</code> upserts.
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.5 Missing Reverse Indexes &amp; Self-Follow Check in <code>schema.ts</code></span>
+          <span class="badge badge-warning">Medium Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/db/schema.ts</code> (Lines 206–254)</div>
+        <ul>
+          <li><code>likes</code> (PK: <code>userId, postId</code>), <code>bookmarks</code> (PK: <code>userId, postId</code>), and <code>follows</code> (PK: <code>followerId, followingId</code>) lack secondary indexes on <code>postId</code> and <code>followingId</code>, which will cause full table scans when querying likes on a post or followers of a user.</li>
+          <li><code>follows</code> lacks a <code>CHECK (follower_id &lt;&gt; following_id)</code> constraint to prevent users from following themselves.</li>
+        </ul>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">2.6 <code>local-db.ts</code> Dexie Store is Only an Interface Stub</span>
+          <span class="badge badge-warning">Medium Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/db/local-db.ts</code> (Lines 1–13)</div>
+        <p>
+          <code>dexie</code> is installed in <code>package.json</code>, but <code>local-db.ts</code> only exports the <code>LocalProjectRecord</code> TypeScript interface without instantiating <code>new Dexie("pixaura_local")</code> or defining stores.
+        </p>
+      </div>
     </section>
 
-    <!-- Section 5: Repository Hygiene -->
+    <!-- Section 3: Security Findings -->
     <section class="border-warning">
       <div class="section-header">
         <div class="section-title">
-          <span>🧹 5. Repository Hygiene &amp; Tooling</span>
+          <span>🔒 3. Security Findings</span>
         </div>
-        <span class="badge badge-warning">Git &amp; Workspace</span>
+        <span class="badge badge-critical">Security Audit</span>
       </div>
-      <ul>
-        <li><strong>Missing Root <code>.gitignore</code>:</strong> Only <code>frontend/.gitignore</code> exists. Adding a root <code>.gitignore</code> prevents accidental commits of editor files, OS artifacts, or root-level temp logs.</li>
-        <li><strong>CRLF / LF Line Ending Warnings:</strong> Git emits <code>warning: LF will be replaced by CRLF</code> on modified files (<code>frontend/package.json</code>, <code>review.html</code>). Add a root <code>.gitattributes</code> file with <code>* text=auto eol=lf</code> to normalize line endings across Windows and Unix environments.</li>
-        <li><strong>Incremental TypeScript Build Info Lock:</strong> Running <code>tsc --noEmit</code> in sandboxed environments can hit <code>EPERM</code> when writing <code>tsconfig.tsbuildinfo</code> if locked by another process; adding <code>"tsc": "tsc --noEmit"</code> to <code>package.json</code> scripts is recommended.</li>
-      </ul>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">3.1 Hardcoded Fallback Auth Secret in <code>src/lib/env.ts</code></span>
+          <span class="badge badge-critical">High Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/lib/env.ts</code> (Lines 5–8)</div>
+        <p>
+          <code>BETTER_AUTH_SECRET</code> defaults to <code>"dev-secret-key-must-be-at-least-32-characters-long!"</code> and <code>DATABASE_URL</code> defaults to <code>"postgresql://postgres:postgres@localhost:5432/pixora"</code> via Zod's <code>.default(...)</code>. If <code>BETTER_AUTH_SECRET</code> is omitted in production, the app will silently boot with a publicly known signing secret, allowing session forgery.
+        </p>
+        <pre><code>// Fix in frontend/src/lib/env.ts:
+const isProd = process.env.NODE_ENV === "production";
+
+const envSchema = z.object({
+  DATABASE_URL: isProd
+    ? z.string().min(1)
+    : z.string().min(1).default("postgresql://postgres:postgres@localhost:5432/pixora"),
+  BETTER_AUTH_SECRET: isProd
+    ? z.string().min(32)
+    : z.string().min(32).default("dev-secret-key-must-be-at-least-32-characters-long!"),
+  BETTER_AUTH_URL: z.string().url().default("http://localhost:3000"),
+  NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
+});</code></pre>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">3.2 Database Connection Pool Bypasses Validated <code>env</code></span>
+          <span class="badge badge-warning">Medium Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/db/index.ts</code> (Line 12)</div>
+        <p>
+          <code>new Pool({ connectionString: process.env.DATABASE_URL })</code> reads <code>process.env.DATABASE_URL</code> directly instead of importing <code>env.DATABASE_URL</code> from <code>@/lib/env</code>.
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">3.3 Raw Error Message Exposure in Global Error Boundary</span>
+          <span class="badge badge-warning">Low-Medium Severity</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/app/error.tsx</code> (Lines 19–21)</div>
+        <p>
+          <code>{error.message || "An unexpected error occurred."}</code> renders raw exception messages directly to users, which can leak internal SQL queries or stack details if a server error bubbles up.
+        </p>
+      </div>
     </section>
 
-    <!-- Section 6: Prioritized Action Plan -->
-    <section>
+    <!-- Section 4: Performance & UI/UX Review -->
+    <section class="border-cyan">
       <div class="section-header">
         <div class="section-title">
-          <span>🚀 6. Prioritized Remediation &amp; Implementation Plan</span>
+          <span>⚡ 4. Performance, Responsiveness &amp; Uncommitted Changes Review</span>
+        </div>
+        <span class="badge badge-info">UI / UX &amp; Perf</span>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">4.1 Hero Canvas Runs Unthrottled Offscreen &amp; Ignores <code>prefers-reduced-motion</code></span>
+          <span class="badge badge-warning">Performance</span>
+        </div>
+        <div class="finding-meta">File: <code>frontend/src/components/HeroShowcaseCanvas.tsx</code> (Lines 8–13, 405–429)</div>
+        <ul>
+          <li><code>HeroShowcaseCanvas</code> runs <code>setInterval(..., 140)</code> continuously even when scrolled out of the viewport, executing hundreds of individual <code>ctx.fillRect(x, y, 1, 1)</code> calls per frame.</li>
+          <li>Use an <code>IntersectionObserver</code> to pause the interval when offscreen and respect <code>window.matchMedia("(prefers-reduced-motion: reduce)")</code> by rendering a single static frame.</li>
+        </ul>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">4.2 Hardcoded <code>px-32</code> Horizontal Padding Breaks Smaller Viewports</span>
+          <span class="badge badge-warning">Responsiveness</span>
+        </div>
+        <div class="finding-meta">Files: <code>Navbar.tsx</code> (Line 16), <code>HeroBanner.tsx</code> (Line 6), <code>Divider.tsx</code> (Line 3), <code>CommunityHome.tsx</code> (Line 5)</div>
+        <p>
+          All top-level sections hardcode <code>px-32</code> (<code>128px</code> left + <code>128px</code> right padding), and <code>Navbar.tsx</code> combines this with fixed percentage widths (<code>w-1/4</code>, <code>w-[20%]</code>). On laptop/tablet/mobile screens (&lt;1280px), the navbar overflows horizontally. Use responsive padding such as <code>px-4 sm:px-8 lg:px-16 xl:px-32</code>.
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <div class="finding-header">
+          <span class="finding-title">4.3 Uncommitted Changes Review: <code>CommunityHome.tsx</code> &amp; <code>Divider.tsx</code></span>
+          <span class="badge badge-info">Code Quality</span>
+        </div>
+        <div class="finding-meta">Files: <code>frontend/src/components/CommunityHome.tsx</code> &amp; <code>frontend/src/components/ui/Divider.tsx</code></div>
+        <ul>
+          <li><strong>Heading Hierarchy in <code>CommunityHome.tsx</code> (Lines 8–10):</strong> <code>&lt;span className="font-sans text-xl"&gt;Trending Dispatches from the Feed&lt;/span&gt;</code> is rendered above <code>&lt;h2 className="font-display tracking-wider text-[32px]"&gt; COMMUNITY DEMO&lt;/h2&gt;</code> (which also has a leading space before <code>COMMUNITY DEMO</code>). In <code>index.html</code> and <code>design.md</code>, the display <code>&lt;h2&gt;</code> comes first or the subtitle uses <code>text-secondary-text</code> so it doesn't visually compete with the heading.</li>
+          <li><strong>Semantic Markup in <code>Divider.tsx</code> (Lines 1–7):</strong> Replace the nested <code>&lt;div&gt;&lt;span className="w-full h-px bg-image-frame"&gt;&lt;/span&gt;&lt;/div&gt;</code> with a semantic <code>&lt;hr className="w-full border-0 border-t border-image-frame my-12" /&gt;</code> wrapper.</li>
+          <li><strong>Brand Naming Consistency:</strong> <code>Navbar.tsx</code>, <code>login/page.tsx</code>, and <code>register/page.tsx</code> use <strong>Pixora</strong>, while <code>studio/page.tsx</code> and <code>local-db.ts</code> use <strong>Pixaura</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 5: Prioritized Action Plan -->
+    <section class="border-purple">
+      <div class="section-header">
+        <div class="section-title">
+          <span>🚀 5. Prioritized Remediation Checklist</span>
         </div>
       </div>
       <div class="checklist">
         <div class="checklist-item">
           <input type="checkbox" id="step1">
           <label class="checklist-text" for="step1">
-            <strong>Step 1: Harden Database Schema &amp; Environment Config</strong>
-            <span>Change <code>idx_cels_frame_layer</code> to <code>uniqueIndex</code>, add <code>.unique()</code> to <code>posts.projectId</code>, add SQL <code>check()</code> constraints in <code>schema.ts</code>, use <code>env.DATABASE_URL</code> in <code>db/index.ts</code>, and generate initial Drizzle migrations.</span>
+            <strong>1. Fix Circular Font CSS Variables &amp; Layout Typos</strong>
+            <span>Rename font variables in <code>src/app/layout.tsx</code> to <code>--font-anton</code>, <code>--font-space-grotesk</code>, <code>--font-space-mono</code>, <code>--font-newsreader</code>, map them in <code>src/app/globals.css</code>, remove duplicate <code>${newsreader.variable}</code>, and update metadata.</span>
           </label>
         </div>
         <div class="checklist-item">
           <input type="checkbox" id="step2">
           <label class="checklist-text" for="step2">
-            <strong>Step 2: Port The Verge Design System Tokens into Next.js</strong>
-            <span>Configure <code>Anton</code>, <code>Space Grotesk</code>, <code>Space Mono</code>, and <code>Newsreader</code> in <code>src/app/layout.tsx</code> and port the <code>#131313</code> / <code>#3cffd0</code> / <code>#5200ff</code> theme tokens from <code>styles.css</code> into <code>src/app/globals.css</code>.</span>
+            <strong>2. Wire Up Next.js Routing in <code>Navbar</code>, <code>HeroBanner</code> &amp; <code>CommunityHome</code></strong>
+            <span>Use <code>Link</code> and <code>usePathname()</code> in <code>Navbar.tsx</code>, change <code>DEFAULT_ACTIVE_TAB</code> to <code>NAV_TAB.HOME</code>, and add <code>aria-label</code> to the search input.</span>
           </label>
         </div>
         <div class="checklist-item">
           <input type="checkbox" id="step3">
           <label class="checklist-text" for="step3">
-            <strong>Step 3: Build Studio Engine &amp; Local Persistence (<code>src/engine/</code> &amp; <code>src/store/</code>)</strong>
-            <span>Implement <code>useStudioStore</code> &amp; <code>useTimelineStore</code> (Zustand + Immer), <code>Uint32Array</code> cel buffers, Bresenham drawing tools, 50+ step delta Undo/Redo history, and <code>Dexie.js</code> IndexedDB guest storage.</span>
+            <strong>3. Harden Database Schema &amp; Environment Validation</strong>
+            <span>Use <code>uniqueIndex</code> for <code>cels (frameId, layerId)</code>, add reverse indexes on <code>likes</code>/<code>bookmarks</code>/<code>follows</code>, require <code>BETTER_AUTH_SECRET</code> in production in <code>src/lib/env.ts</code>, and use <code>env.DATABASE_URL</code> in <code>src/db/index.ts</code>.</span>
           </label>
         </div>
         <div class="checklist-item">
           <input type="checkbox" id="step4">
           <label class="checklist-text" for="step4">
-            <strong>Step 4: Build <code>/studio</code> Route &amp; Web Worker Image Converter</strong>
-            <span>Install <code>image-q</code>, build the 4-plane HTML5 Canvas viewport stack, tool dock, layer manager, timeline soundboard, GIF/PNG exporters, and non-destructive converter modal.</span>
-          </label>
-        </div>
-        <div class="checklist-item">
-          <input type="checkbox" id="step5">
-          <label class="checklist-text" for="step5">
-            <strong>Step 5: Implement Auth, Cloud Sync APIs &amp; Community Routes</strong>
-            <span>Install <code>better-auth</code>, create <code>/api/projects</code> &amp; <code>/api/posts</code> route handlers, and build <code>/</code> (StoryStream feed), <code>/workspace</code>, <code>/art/[postId]</code>, and <code>/u/[username]</code>.</span>
+            <strong>4. Improve Responsive Padding &amp; Hero Canvas Lifecycle</strong>
+            <span>Replace hardcoded <code>px-32</code> with responsive padding (<code>px-4 sm:px-8 lg:px-16 xl:px-32</code>) and pause <code>HeroShowcaseCanvas</code> via <code>IntersectionObserver</code> when offscreen.</span>
           </label>
         </div>
       </div>
     </section>
 
     <footer>
-      Pixora / Pixaura Code Review &bull; Generated 2026-11-07 &bull; Reference: <code>spec/TECHNICAL_SPEC.md</code> &amp; <code>design.md</code>
+      Pixora / Pixaura Code Review &bull; Updated 2026-11-11 &bull; Reference: <code>spec/TECHNICAL_SPEC.md</code> &amp; <code>design.md</code>
     </footer>
   </div>
 </body>

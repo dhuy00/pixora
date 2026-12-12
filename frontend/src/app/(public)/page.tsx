@@ -7,9 +7,9 @@ export default function ExplorePage() {
   return (
     <main className="flex min-h-screen flex-col items-center">
       <Navbar />
-      <HeroBanner/>
-      <Divider/>
-      <CommunityHome/>
+      <HeroBanner />
+      <Divider customStyle="my-12" />
+      <CommunityHome />
     </main>
   );
 }

@@ -3,6 +3,13 @@
 @theme inline {
   --font-sans: var(--font-inter);
 
+  --color-canvas: #f7f6f4;
+  --color-surface: #ffffff;
   --color-surface-muted: #f0eeea;
+  --color-hairline: #e7e5e0;
   --color-primary: #01d4e5;
+  --color-primary-hover: #00c0d0;
+  --color-ink: #131619;
+  --color-ink-muted: #56534c;
+  --color-ink-subtle: #736f67;
 }
